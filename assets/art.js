@@ -13,11 +13,12 @@ function connect(){
  const dot=mobile?4:Math.max(5,Math.min(9,r.width*.0056))
  const node=([cx,cy],size=dot)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+size+'" fill="#ff500d" stroke="#fff" stroke-width="'+(dot*.39)+'"/>'
  const line=d=>'<path d="'+d+'" pathLength="100" stroke="url(#pathTint)"/><path class="pulse" pathLength="100" d="'+d+'" stroke="#fffbcb"/>'
- signal.innerHTML='<defs><linearGradient id="pathTint"><stop stop-color="#fff2c9"/><stop offset=".19" stop-color="#ff5608"/><stop offset="1" stop-color="#ff8b2a"/></linearGradient></defs>'+line(start)+(mobile?'':line(fork)+node([m,n])+node(at(.638,.524),dot*.8))+node([x,y])+[at(.729,.338),at(.803,.308),at(.945,.204),at(.798,.512)].map(([cx,cy],i)=>'<circle class="star" cx="'+cx+'" cy="'+cy+'" r="'+dot*.85+'" style="animation-delay:'+i*.6+'s"/>').join('')
+ signal.innerHTML='<defs><linearGradient id="pathTint"><stop stop-color="#fff2c9"/><stop offset=".19" stop-color="#ff5608"/><stop offset="1" stop-color="#ff8b2a"/></linearGradient></defs>'+line(start)+(mobile?'':line(fork)+node([m,n])+node(at(.638,.524),dot*.8))+node([x,y])+[at(.729,.338),at(.859,.292),at(.947,.205),at(.792,.511)].map(([cx,cy],i)=>'<circle class="star" cx="'+cx+'" cy="'+cy+'" r="'+dot*.85+'" style="animation-delay:'+i*.6+'s"/>').join('')
 }
 const observer=new ResizeObserver(connect)
 observer.observe(hero);observer.observe(portrait)
 document.fonts.ready.then(connect)
+hero.addEventListener('animationend',e=>{if(e.animationName==='enter'||e.target.classList.contains('next'))connect()})
 connect()
 
 // Sculptures built from offset cross-sections. Animation is reserved for hover.

@@ -24,7 +24,8 @@
 <link rel="stylesheet" href="assets/studio.css">
 <link rel="stylesheet" href="assets/labs.css">
 <link rel="stylesheet" href="assets/expertise.css">
-<script type="module" src="assets/junction.js"></script>
+<link rel="stylesheet" href="assets/cinema.css">
+<script type="module" src="assets/junction.js?v=cut03"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
@@ -37,14 +38,61 @@
 </header>
 <main>
  <section class="cover" aria-label="Introduction">
- <div class="portrait"><img src="assets/hero.png" alt="Mustafa Mahmoud holding a network of light above his hand." fetchpriority="high" width="1327" height="1185"></div>
+ <div class="portrait">
+  <img src="assets/hero.png" alt="Mustafa Mahmoud holding a network of light above his hand." fetchpriority="high" width="1327" height="1185">
+  <svg class="network-light" viewBox="0 0 1327 1185" fill="none" aria-hidden="true">
+   <defs>
+    <radialGradient id="aura"><stop stop-color="#fffbd0"/><stop offset=".25" stop-color="#ffbb28" stop-opacity=".8"/><stop offset="1" stop-color="#ff7000" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g fill="url(#aura)">
+    <circle cx="1051" cy="605" r="72"/><circle cx="968" cy="400" r="41"/>
+    <circle cx="1140" cy="346" r="49"/><circle cx="1257" cy="243" r="74"/>
+   </g>
+   <path class="filament" pathLength="100" d="M1051 605 Q1040 515 968 400 Q1012 404 1040 382 Q1089 319 1140 346 Q1207 364 1257 243"/>
+  </svg>
+  <button type="button" class="portrait-play" aria-label="Play film from portrait, 40 seconds" tabindex="-1" aria-controls="cinema" aria-haspopup="dialog">
+   <span class="halo" aria-hidden="true">
+    <span class="orbit"></span>
+    <svg class="triangle" viewBox="0 0 24 26"><path d="M3 3.2Q3 .4 5.5 1.75L22 11.4Q24.6 13 22 14.6L5.5 24.25Q3 25.6 3 22.8Z" fill="currentColor"/></svg>
+    <i data-i="rotate-ccw"></i>
+   </span>
+  </button>
+ </div>
  <div class="intro">
  <p class="eyeline"><span>Operational intelligence</span><i>/</i><span>Agentic AI</span><i>/</i><span>Product design</span></p>
  <h1><span class="design">I design</span> <span class="happens">what happens</span> <span class="next">NE<span id="junctionX">X</span>T.</span></h1>
  <p class="promise">I build analytics platforms, automate revenue workflows and design how AI agents guide customers.</p>
- <div class="actions"><a class="btn black" href="#work">Explore work <i data-i="arrow-down"></i></a><button class="filmBtn" data-film><span class="play"></span><span>Watch platform demo</span><small class="time">0:50</small></button></div>
+ <div class="actions">
+  <a class="btn black" href="#work">Explore work <i data-i="arrow-down"></i></a>
+  <a class="btn black" href="#work" hidden data-after-film>Explore my work <i data-i="arrow-down"></i></a>
+  <button type="button" class="filmBtn" data-cinema aria-label="Watch the film, 40 seconds" aria-haspopup="dialog" aria-controls="cinema">
+   <span class="eye-frame" aria-hidden="true">
+    <img src="assets/electus-eye.jpg" width="544" height="250" alt="">
+    <video muted loop playsinline preload="none" disablepictureinpicture></video>
+   </span>
+   <span class="film-caption">
+    <span class="film-label">Watch the film</span>
+    <span class="film-duration" aria-hidden="true"><i data-i="play"></i><i data-i="rotate-ccw"></i><span class="film-line"></span><small class="time">00:40</small></span>
+   </span>
+  </button>
+ </div>
  </div>
  <svg id="signal" aria-hidden="true" fill="none"></svg>
+ <svg id="gold-thread" aria-hidden="true" fill="none">
+  <defs>
+   <radialGradient id="palm-light">
+    <stop stop-color="#fffdeb"/><stop offset=".18" stop-color="#ffdb62" stop-opacity=".84"/>
+    <stop offset=".46" stop-color="#ff9b1a" stop-opacity=".38"/><stop offset="1" stop-color="#ff6b00" stop-opacity="0"/>
+   </radialGradient>
+  </defs>
+  <circle class="palm" fill="url(#palm-light)"/>
+  <g class="travel" opacity="0">
+   <path pathLength="100" stroke="#ff7906" stroke-opacity=".28" stroke-width="7"/>
+   <path pathLength="100" stroke="#ff9f19" stroke-width="2.8"/>
+   <path pathLength="100" stroke="#fffaca" stroke-width="1.35"/>
+   <g class="spark"><circle fill="url(#palm-light)" r="21"/><circle fill="#fffce7" r="3.1"/></g>
+  </g>
+ </svg>
  </section>
  <section id="work" aria-labelledby="platformTitle">
  <div class="flagship">
@@ -66,7 +114,7 @@
  <details class="ownership"><summary>My contribution <span class="plus" aria-hidden="true"></span></summary><p>I defined metric and attribution rules with operations leads, designed the platform and directed AI-assisted development. I reconciled totals across regions and teams, set release checks and automated daily delivery.</p><a href="#systems/platform" class="bare">Trace the reporting workflow <i data-i="arrow-down"></i></a></details>
  </div>
  <div class="player">
- <div class="switch" role="group" aria-label="Platform preview"><button data-panel="film" aria-pressed="true">Film <span>0:50</span></button><button data-panel="tour" aria-pressed="false">Dashboard tour</button></div>
+ <div class="switch" role="group" aria-label="Platform preview"><button data-panel="film" aria-pressed="true">Platform demo <span>0:50</span></button><button data-panel="tour" aria-pressed="false">Dashboard tour</button></div>
  <button id="poster" data-film aria-label="Watch how it works, 50 seconds"><img src="assets/launch-poster.jpg" alt="A scene from the film showing how a team can respond to a gap in performance" width="1080" height="1080" loading="lazy"><span class="cue"><span class="play"></span>Watch how it works</span></button>
  <div id="tour" hidden>
  <button class="expand" aria-label="Expand dashboard view"><img id="preview" src="assets/platform-overview.png" alt="Command Center" width="1600" height="1000" loading="lazy"><span>Expand ↗</span></button>
@@ -243,5 +291,28 @@
  <div class="last row"><small>© 2026 Mustafa Mahmoud</small><a class="bare" href="#top">Back to top <i data-i="arrow-up"></i></a></div>
 </div></footer>
 <dialog id="detail" aria-labelledby="dlgtitle"><div class="dlg"><form method="dialog"><button class="icon" aria-label="Close"><i data-i="x"></i></button></form><div id="content"></div></div></dialog>
+<dialog id="cinema" aria-label="Mustafa Mahmoud · Electus, 40-second film">
+ <div class="screen">
+  <div class="projection">
+   <video playsinline preload="none" aria-label="Electus, a film by Mustafa Mahmoud" aria-describedby="film-description"></video>
+   <span hidden id="film-description">An instrumental film. A gold signal travels from Mustafa’s eye to his hand, through a revenue platform, a forecast and a network of decisions. The network rises above his palm over Cairo. The light returns to his eye and forms his M logo.</span>
+  </div>
+  <div class="screen-tools">
+   <button type="button" class="leave" aria-label="Close film" title="Close film (Esc)"><i data-i="x"></i></button>
+   <div class="transport-film" role="group" aria-label="Film controls">
+    <button class="toggle-film" aria-label="Play" title="Play" autofocus><i data-i="play"></i></button>
+    <span class="clock-film">0:00</span>
+    <input aria-label="Seek through film" type="range" min="0" max="40" value="0" step="0.05">
+    <span class="length-film">0:40</span>
+    <button class="audio-film" aria-label="Mute" title="Mute"><i data-i="volume-2"></i></button>
+    <button class="size-film" aria-label="Full screen" title="Full screen"><i data-i="scan-line"></i></button>
+   </div>
+  </div>
+  <div class="intermission" role="status" hidden>
+   <p></p>
+   <button type="button" class="continue-film"><i data-i="play"></i><span>Play film</span></button>
+  </div>
+ </div>
+</dialog>
 <noscript>Enable JavaScript to try the simulations, or <a href="platform.html">read the platform case study</a>.</noscript>
 </body></html>

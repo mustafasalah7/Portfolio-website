@@ -1,7 +1,8 @@
 import {animate,NumberFlow} from './ui.js'
 import {projects,modes,examples} from './work.js'
 import {setupSystems} from './systems.js'
-import './art.js'
+import './art.js?v=cut03'
+import {setupCinema} from './cinema.js'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const ic=n=>`<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${n}"/></svg>`
 function icons(el=document){el.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=ic(i.dataset.i))}
@@ -9,6 +10,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const show=el=>{if(!reduced.matches)animate(el,{opacity:[.35,1],y:[5,0]},{duration:.32,ease:'easeOut'})}
 const updateTime=()=>$('#localTime').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())+' local time'
 icons();updateTime();setInterval(updateTime,30000)
+setupCinema({ic,reduced})
 const menu=$('.menu')
 function expand(on){
  menu.setAttribute('aria-expanded',on);menu.innerHTML=ic(on?'x':'menu');$('#nav').classList.toggle('open',on)
