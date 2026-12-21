@@ -1,442 +1,247 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Mustafa Mahmoud | AI-Native Analytics Engineer</title>
-<meta name="description" content="Mustafa Mahmoud designs analytics systems and configures the agents that build them: an operations intelligence and planning platform, a forecasting engine where six models compete, and the daily pipelines behind them.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mustafa Mahmoud | AI-Native Analytics Engineer">
-<meta property="og:description" content="Mustafa Mahmoud designs analytics systems and configures the agents that build them: an operations intelligence and planning platform, a forecasting engine where six models compete, and the daily pipelines behind them.">
+<title>Mustafa Mahmoud · Operational Intelligence, Agentic AI &amp; Product Design</title>
+<meta name="description" content="See how Mustafa Mahmoud brings pre-sales, customer success and marketing analytics together. Watch the platform demo and explore applied AI projects.">
+<meta name="theme-color" content="#f9f5ed">
+<meta property="og:title" content="Mustafa Mahmoud · I design what happens next.">
+<meta property="og:description" content="Explore the analytics platform, personalized referral engine and WhatsApp AI prototype designed by Mustafa Mahmoud.">
 <meta property="og:url" content="https://mustafasalah7.github.io/Portfolio-website/">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://mustafasalah7.github.io/Portfolio-website/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mustafa Mahmoud, operational intelligence, agentic AI and product design">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05080f;--bg2:#080d17;--surface:#0b1018;--surface2:#101827;--line:#1c2638;--line2:#26324a;
-  --ink:#e9eef7;--ink2:#b9c3d6;--dim:#7f8ba3;--cyan:#2de2e6;--amber:#ffb020;--red:#ff4d6d;
-  --sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img,video{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.mono{font-family:var(--mono)}
-.eyebrow{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.eyebrow b{color:var(--cyan);font-weight:700}
-h1,h2,h3{letter-spacing:-.035em;line-height:1.05}
-section{position:relative;padding:120px 0}
-.sec-head{margin-bottom:56px;max-width:760px}
-.sec-head h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;margin-top:14px}
-.sec-head p{color:var(--ink2);font-size:18px;margin-top:16px}
+<link rel="icon" href="assets/logo.svg">
 
-/* grid backdrop + scan line */
-.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(rgba(45,226,230,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(45,226,230,.04) 1px,transparent 1px);
-  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 80%)}
-main,header,footer{position:relative;z-index:1}
-
-/* nav */
-header{position:sticky;top:0;z-index:20;background:rgba(5,8,15,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;height:64px;gap:28px}
-.brand{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none}
-.brand i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:10px;box-shadow:0 0 12px var(--cyan)}
-.nav nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink2)}
-.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:12px 22px;border:1.5px solid var(--line2);transition:border-color .2s,background .2s,transform .2s}
-.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
-.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#041014}
-.btn.primary:hover{background:#5ff0f2}
-.btn.sm{padding:8px 16px;font-size:13.5px}
-
-/* hero */
-.hero{padding:120px 0 96px}
-.hero h1{font-size:clamp(54px,9vw,118px);font-weight:800;letter-spacing:-.05em}
-.type{font-family:var(--mono);font-size:clamp(20px,2.6vw,30px);font-weight:700;margin-top:22px;min-height:1.5em;color:var(--ink2)}
-.type .arrow{color:var(--dim);margin:0 12px}
-.type .word{color:var(--cyan)}
-.type .caret{display:inline-block;width:.55em;height:1.05em;background:var(--cyan);vertical-align:-.15em;margin-left:4px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero .lead{max-width:640px;font-size:19px;color:var(--ink2);margin-top:26px}
-.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(11,16,24,.7)}
-.kpis div{padding:26px 28px;border-right:1px solid var(--line)}
-.kpis div:last-child{border-right:0}
-.kpis b{display:block;font-family:var(--mono);font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.kpis span{display:block;color:var(--dim);font-size:14.5px;margin-top:6px}
-.c{color:var(--cyan)}.a{color:var(--amber)}
-
-/* projects */
-.proj{display:grid;grid-template-columns:1.08fr 1fr;gap:64px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0;padding-bottom:40px}
-.proj.rev .visual{order:2}
-.proj h3{font-size:clamp(30px,3.4vw,42px);font-weight:800;margin:14px 0 18px}
-.proj .story{display:grid;gap:14px}
-.proj .story p{color:var(--ink2);font-size:16.5px}
-.proj .story p b{color:var(--ink);font-weight:700}
-.built{border-left:2px solid var(--cyan);background:rgba(45,226,230,.05);border-radius:0 10px 10px 0;padding:11px 15px;font-size:15px;color:var(--ink2);line-height:1.55}
-.built b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--cyan);margin-bottom:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chips span{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:5px 11px}
-.outcome{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px;border-top:1px solid var(--line)}
-.outcome div{padding:16px 14px 0 0}
-.outcome b{display:block;font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:-.03em}
-.outcome span{display:block;font-size:13px;color:var(--dim);line-height:1.4;margin-top:4px}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.frame{position:relative;border:1px solid var(--line2);border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(45,226,230,.04)}
-.frame .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
-.frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.frame .bar em{margin-left:auto;font-style:normal}
-.frame video{width:100%;aspect-ratio:1/1;background:#05080f}
-
-/* forecast chart */
-.chart{padding:26px 26px 20px}
-.chart svg{width:100%;height:auto;display:block}
-.chart .line{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.chart .model{stroke:var(--amber);stroke-width:2;opacity:.55;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s ease, opacity .6s ease 1.6s}
-.chart .win{stroke:var(--cyan);stroke-width:4;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease .3s}
-.chart .act{stroke:var(--ink);stroke-width:3;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.2s ease}
-.in .chart .model{stroke-dashoffset:0;opacity:.12}
-.in .chart .win,.in .chart .act{stroke-dashoffset:0}
-.chart .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-.chart .legend s{color:#3d4964}
-.chart .legend b{color:var(--cyan)}
-.badge{position:absolute;right:22px;top:58px;text-align:right;font-family:var(--mono)}
-.badge b{display:block;font-size:44px;font-weight:800;color:var(--cyan);letter-spacing:-.04em;line-height:1}
-.badge span{font-size:11.5px;color:var(--dim);letter-spacing:.1em}
-
-/* flow diagram */
-.flow{padding:30px 26px;display:grid;gap:14px}
-.node{display:flex;align-items:center;gap:16px;border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:var(--surface2);position:relative}
-.node .ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:13px;color:var(--cyan);border:1px solid rgba(45,226,230,.35);background:rgba(45,226,230,.07)}
-.node b{display:block;font-size:15.5px}.node span{font-size:13.5px;color:var(--dim)}
-.node.no{border-style:dashed;opacity:.75}.node.no .ic{color:var(--red);border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.07)}
-.node.ok{border-color:rgba(45,226,230,.45);box-shadow:0 0 30px rgba(45,226,230,.08)}
-.pipe{height:22px;width:2px;margin-left:38px;background:var(--line2);position:relative;overflow:hidden}
-.pipe::after{content:'';position:absolute;left:0;top:-10px;width:2px;height:10px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:drop 1.4s linear infinite}
-@keyframes drop{to{top:22px}}
-
-/* terminal */
-.term{padding:24px 26px;font-family:var(--mono);font-size:13.5px;line-height:1.9}
-.term .r{display:flex;gap:14px}
-.term .p{color:var(--dim)}.term .k{color:var(--cyan);width:88px;flex:none}.term .v{color:var(--ink2);flex:1}.term .ok{color:var(--cyan);font-weight:800}
-.term hr{border:0;border-top:1px dashed var(--line2);margin:14px 0}
-.term .rt{color:var(--amber);font-weight:700}
-.term .rule{display:flex;gap:10px;color:var(--ink2)}.term .rule em{font-style:normal;width:76px;flex:none;color:var(--dim)}
-
-/* how I work */
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(11,16,24,.6),rgba(5,8,15,0))}
-.trust{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.trust>div{padding:26px 22px;border-right:1px solid var(--line);background:rgba(11,16,24,.55)}
-.trust>div:last-child{border-right:0}
-.trust .L{font-family:var(--mono);font-size:44px;font-weight:800;color:var(--cyan);line-height:1}
-.trust h4{font-size:16px;margin:12px 0 8px;letter-spacing:-.01em}
-.trust p{font-size:13.5px;color:var(--dim);line-height:1.5}
-.tagline{margin-top:34px;font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
-.tagline span{color:var(--dim)}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.rules div{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.rules b{display:block;font-size:15px;margin-bottom:4px}.rules span{font-size:14px;color:var(--dim)}
-
-/* more work */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tile{border:1px solid var(--line);border-radius:16px;padding:24px 22px;background:var(--surface);display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s,transform .2s}
-.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
-.tile b{font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:-.03em}
-.tile h4{font-size:16.5px;letter-spacing:-.01em}
-.tile p{font-size:14px;color:var(--dim)}
-.tile .go{margin-top:auto;font-family:var(--mono);font-size:12.5px;color:var(--cyan);font-weight:700}
-
-/* experience + skills */
-.xp{display:grid;grid-template-columns:1.1fr 1fr;gap:64px}
-.job{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.job:first-child{border-top:0;padding-top:0}
-.job .d{font-family:var(--mono);font-size:12.5px;color:var(--dim);padding-top:3px}
-.job h4{font-size:17px;letter-spacing:-.01em}.job h4 span{color:var(--dim);font-weight:600}
-.job p{font-size:14.5px;color:var(--ink2);margin-top:6px}
-.skills{display:grid;gap:22px}
-.skills h5{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:700}
-
-/* contact */
-.contact{text-align:left}
-.contact h2{font-size:clamp(40px,6vw,76px);font-weight:800}
-.contact .mail{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:clamp(18px,2.4vw,26px);font-weight:700;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(45,226,230,.4)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  section{padding:84px 0}
-  .proj,.xp{grid-template-columns:1fr;gap:34px}
-  .proj.rev .visual{order:0}
-  .trust{grid-template-columns:1fr 1fr}.trust>div{border-bottom:1px solid var(--line)}
-  .tiles{grid-template-columns:1fr 1fr}
-  .rules{grid-template-columns:1fr}
-  .nav nav{display:none}
-}
-@media (max-width:620px){
-  .wrap{padding:0 16px}
-  .hero{padding:72px 0 64px}
-  .kpis{grid-template-columns:1fr}.kpis div{border-right:0;border-bottom:1px solid var(--line)}
-  .tiles,.trust{grid-template-columns:1fr}
-  .outcome{grid-template-columns:1fr 1fr}
-  .job{grid-template-columns:1fr;gap:4px}
-  .badge b{font-size:32px}
-  .frame .bar em{display:none}
-}
-/* launch film */
-.frame.filmframe{box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(45,226,230,.28),0 0 70px rgba(45,226,230,.16)}
-.filmwrap{position:relative}
-.filmwrap video{width:100%;aspect-ratio:1/1;background:#05080f;display:block}
-.rec{display:inline-flex;align-items:center;gap:8px;margin-left:8px;color:var(--ink);font-weight:700}
-.rec b{width:8px;height:8px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 8px #ff4d6d;animation:recblink 1.4s infinite}
-@keyframes recblink{50%{opacity:.25}}
-.soundon{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--sans);color:#041014;background:var(--cyan);border:0;border-radius:999px;padding:13px 22px;cursor:pointer;white-space:nowrap;animation:soundpulse 2.2s infinite}
-.soundon:hover{filter:brightness(1.12)}
-.soundon.big{bottom:50%;transform:translate(-50%,50%);font-size:18px;padding:17px 30px}
-.soundon[hidden]{display:none}
-@keyframes soundpulse{0%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(45,226,230,.55)}70%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 18px rgba(45,226,230,0)}100%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(45,226,230,0)}}
-.filmlink{align-self:center;font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.06em;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(45,226,230,.35);padding-bottom:2px}
-.filmlink:hover{border-color:var(--cyan)}
-/* compact project cards */
-.outcome.two{grid-template-columns:repeat(2,1fr)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
-.pcard{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;background:var(--surface);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.pcard:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(45,226,230,.1)}
-.pv{height:176px;border-bottom:1px solid var(--line);background:#070b13;position:relative;overflow:hidden;display:flex;align-items:center}
-.pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pcard h4{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.pcard p{font-size:14.5px;color:var(--ink2);line-height:1.55}
-.pcard .hb{font-size:13.5px;border-left:2px solid var(--cyan);padding:6px 0 6px 12px;color:var(--ink2)}
-.pcard .hb b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--cyan);margin-bottom:2px}
-.ps{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
-.ps b{display:block;font-family:var(--mono);font-size:22px;font-weight:800;letter-spacing:-.03em}
-.ps span{font-size:12.5px;color:var(--dim)}
-.pcard .go{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--cyan);margin-top:6px}
-.pcard:hover .go{text-decoration:underline}
-.mterm{padding:16px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.85;width:100%;color:var(--ink2)}
-.mterm div{display:flex;gap:8px}.mterm i{font-style:normal;color:var(--dim)}.mterm em{font-style:normal;color:var(--cyan);width:70px;flex:none}
-.mterm u{text-decoration:none;margin-left:auto;color:var(--cyan);font-weight:800}
-.mterm .rt{color:var(--amber);font-weight:700;margin-top:6px;border-top:1px dashed var(--line2);padding-top:6px}
-.mchart{padding:14px 16px;width:100%}.mchart svg{height:148px;width:100%}
-.mbadge{position:absolute;right:16px;top:12px;font-family:var(--mono);font-weight:800;font-size:26px;color:var(--cyan);letter-spacing:-.03em}
-.mflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px;font-family:var(--mono);font-size:12px;font-weight:700}
-.mflow span{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--surface2);color:var(--ink)}
-.mflow span.no{border-style:dashed;color:var(--red);border-color:rgba(255,77,109,.45)}
-.mflow span.ok{color:var(--cyan);border-color:rgba(45,226,230,.5)}
-.mflow b{color:var(--cyan)}
-@media (max-width:1000px){.pgrid{grid-template-columns:1fr}.pv{height:auto;min-height:150px}}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-  .chart .model,.chart .win,.chart .act{stroke-dashoffset:0}
-}
-.brand{display:inline-flex;align-items:center}.brand svg.logo{width:32px;height:32px;margin-right:12px;flex:none;transition:transform .25s}.brand:hover svg.logo{transform:rotate(-6deg) scale(1.06)}
-</style>
+<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero.png">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/labs.css">
+<link rel="stylesheet" href="assets/expertise.css">
+<script type="module" src="assets/junction.js"></script>
 </head>
-<body>
-<div class="grid-bg" aria-hidden="true"></div>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b1018" stroke="#26324a" stroke-width="1.5"/><polyline points="8,36 8,14 16,26 24,14 24,34 40,12" fill="none" stroke="#2de2e6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="12" r="3.6" fill="#ffb020"/></svg>MUSTAFA MAHMOUD</a>
-    <nav aria-label="Primary">
-      <a href="#work">Work</a><a href="#how">How I work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="btn sm primary" href="#contact">Get in touch</a>
-  </div>
+<body id="top">
+<a class="skip" href="#work">Skip to work</a>
+<header class="top">
+ <div class="nav">
+ <a href="#top" class="wordmark"><svg class="junction" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true"><path d="M1 53V7H14L31 24 48 7H58L26 39 15 28V53Z"/><path d="M28 41 59 10V53H45V35L28 52Z"/><circle fill="#ff510f" cx="55" cy="6" r="5"/></svg>Mustafa Mahmoud</a>
+ <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#systems">Systems</a><a href="#problems">Impact</a><a href="#about">About</a><a data-resume href="assets/cv/Mustafa_Mahmoud_Revenue_Operations.pdf" target="_blank" rel="noopener">View CV <i data-i="arrow-up-right"></i></a><a href="#contact">Contact <i data-i="arrow-up-right"></i></a></nav>
+ <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i data-i="menu"></i></button>
+ </div>
 </header>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><b>●</b> AI-native analytics engineer · Cairo</div>
-    <h1 style="margin-top:22px">Mustafa Mahmoud</h1>
-    <div class="type" aria-label="I build AI automations, agentic AI systems, revenue operations analytics, forecasting engines, data pipelines that run themselves, and dashboards leaders trust.">
-      <span aria-hidden="true">I build<span class="arrow">›</span><span class="word" id="tw"></span><span class="caret"></span></span>
+<main>
+ <section class="cover" aria-label="Introduction">
+ <div class="portrait"><img src="assets/hero.png" alt="Mustafa Mahmoud holding a network of light above his hand." fetchpriority="high" width="1327" height="1185"></div>
+ <div class="intro">
+ <p class="eyeline"><span>Operational intelligence</span><i>/</i><span>Agentic AI</span><i>/</i><span>Product design</span></p>
+ <h1><span class="design">I design</span> <span class="happens">what happens</span> <span class="next">NE<span id="junctionX">X</span>T.</span></h1>
+ <p class="promise">I build analytics platforms, automate revenue workflows and design how AI agents guide customers.</p>
+ <div class="actions"><a class="btn black" href="#work">Explore work <i data-i="arrow-down"></i></a><button class="filmBtn" data-film><span class="play"></span><span>Watch platform demo</span><small class="time">0:50</small></button></div>
+ </div>
+ <svg id="signal" aria-hidden="true" fill="none"></svg>
+ </section>
+ <section id="work" aria-labelledby="platformTitle">
+ <div class="flagship">
+ <div class="plates"><img alt="" src="assets/glass.png" width="1402" height="1122"></div>
+ <div class="flag-copy">
+ <div class="eyeline">01 &nbsp; / &nbsp; Flagship product</div>
+ <h2 id="platformTitle">Operational<br>Intelligence<br>Platform</h2>
+ <p>One home for all business analytics.</p>
+ <div class="actions"><button class="watch" data-film><span class="play"></span> Watch how it works <small class="time">0:50</small></button><a class="textlink" href="#showcase">Explore platform <i data-i="arrow-down"></i></a></div>
+ </div>
+ </div>
+ <div id="showcase">
+ <div class="spotlight">
+ <div class="featureCopy">
+ <div class="eyeline">Inside the platform</div>
+ <h3>Are we<br><em>on track?</em></h3>
+ <p>I built a bilingual platform for pre-sales, customer success and marketing. Teams can check a forecast and trace a revenue gap to a channel or rep without waiting for another report.</p>
+ <div class="actions"><a class="btn lime" href="demo/?walkthrough=1" data-demo>Try interactive demo <i data-i="arrow-up-right"></i></a><a class="textlink" href="platform.html">Read case study <i data-i="arrow-up-right"></i></a></div>
+ <details class="ownership"><summary>My contribution <span class="plus" aria-hidden="true"></span></summary><p>I defined metric and attribution rules with operations leads, designed the platform and directed AI-assisted development. I reconciled totals across regions and teams, set release checks and automated daily delivery.</p><a href="#systems/platform" class="bare">Trace the reporting workflow <i data-i="arrow-down"></i></a></details>
+ </div>
+ <div class="player">
+ <div class="switch" role="group" aria-label="Platform preview"><button data-panel="film" aria-pressed="true">Film <span>0:50</span></button><button data-panel="tour" aria-pressed="false">Dashboard tour</button></div>
+ <button id="poster" data-film aria-label="Watch how it works, 50 seconds"><img src="assets/launch-poster.jpg" alt="A scene from the film showing how a team can respond to a gap in performance" width="1080" height="1080" loading="lazy"><span class="cue"><span class="play"></span>Watch how it works</span></button>
+ <div id="tour" hidden>
+ <button class="expand" aria-label="Expand dashboard view"><img id="preview" src="assets/platform-overview.png" alt="Command Center" width="1600" height="1000" loading="lazy"><span>Expand ↗</span></button>
+ <div class="row shotNav"><button data-prev aria-label="Previous screen">←</button><span id="shotName" aria-live="polite"></span><button data-next aria-label="Next screen">→</button></div></div>
+ <small class="previewLabel">Synthetic data</small>
+ </div>
+ </div>
+ <div class="impact"><p><b>0.97%</b>Revenue forecast error in the September backtest</p><p><b>18–24</b>Estimated manual reports replaced per reporting cycle</p><a href="platform.html#compare">Compare the spreadsheet<br>and dashboard <i data-i="arrow-up-right"></i></a></div>
+ </div>
+ </section>
+ <section aria-label="AI products" id="projects">
+ <div class="duo">
+ <button data-project="referral" class="tile lavender"><span class="eyeline">02 / Agentic AI</span><strong>AI-Personalized<br>Referral Lead<br>Engine <i data-i="arrow-up-right"></i></strong><small>2 → 4 daily assignments per rep</small><span class="object" id="ribbon" aria-hidden="true"></span></button>
+ <button data-project="product" class="tile coral"><span class="eyeline">03 / Product design</span><strong>Conversational AI<br>for Customer<br>Acquisition <i data-i="arrow-up-right"></i></strong><small>WhatsApp prototype</small><span class="object" id="voice" aria-hidden="true"></span></button>
+ </div>
+ <details class="moreWork"><summary>Additional Systems &amp; Automations <span>03</span> <i data-i="chevron-down"></i></summary>
+ <div class="others">
+ <button data-project="coaching">Autonomous AI Sales Coaching Bot <i data-i="arrow-up-right"></i></button>
+ <button data-project="routing">AI-Powered Lead Distribution Optimization <i data-i="arrow-up-right"></i></button>
+ <button data-project="n8n">Automated Lead Qualification &amp; Routing <i data-i="arrow-up-right"></i></button>
+ </div></details>
+ </section>
+<section id="systems" aria-labelledby="systemsTitle">
+ <div class="eyeline">Interactive architecture</div>
+ <div class="systemHead"><h2 id="systemsTitle">How I design <em>AI systems.</em></h2></div>
+ <p class="systemLead">Choose a workflow. Change the example, then follow the signal through each decision.</p>
+ <div id="maps" role="group" aria-label="Choose a workflow">
+   <button data-system="platform">Analytics platform</button>
+   <button data-system="referral" aria-pressed="true">Referral engine</button>
+   <button data-system="product">WhatsApp agent</button>
+   <div class="moreMaps"><select id="otherSystems" aria-label="Other workflows">
+    <option value="" disabled selected>More workflows</option>
+    <option value="coaching">Sales coaching</option>
+    <option value="routing">Lead distribution</option>
+    <option value="n8n">Lead qualification</option>
+    <option value="parallel">Parallel agents</option>
+   </select><i data-i="chevron-down"></i></div>
+ </div>
+ <div class="mapIntro"><h3 id="mapTitle"></h3><p id="mapStatus"></p></div>
+ <div id="examples" role="group" aria-label="Example to simulate"></div>
+ <div class="atlas">
+  <div class="network">
+   <div class="canvas" id="diagram" role="group" aria-label="Workflow nodes">
+    <svg id="links" aria-hidden="true"></svg>
+    <div id="vertices"></div>
+   </div>
+   <div class="transport">
+    <button class="run" id="trace"><i data-i="play"></i>Run simulation</button>
+    <div class="stepBtns"><button id="prevStep" aria-label="Previous step"><i data-i="arrow-left"></i></button><span id="position"></span><button id="nextStep" aria-label="Next step"><i data-i="arrow-right"></i></button></div>
+   </div>
+  </div>
+  <div class="inspector">
+   <div id="insight" aria-live="polite" aria-atomic="true"></div>
+   <div class="mapBottom"><a class="textlink" id="mapMore" href="#playground">Experience the referral engine <i data-i="arrow-down"></i></a></div>
+  </div>
+ </div>
+</section>
+ <div id="studio">
+<details id="lab"><summary class="indexRow"><small>Interactive demo</small><strong>AI-Personalized Referral Lead Engine</strong><i data-i="chevron-down"></i></summary>
+ <section class="wrap section" id="playground">
+  <div class="overline"><b></b> Referral outreach</div>
+  <div class="row heading"><h2>Experience the <em>referral engine</em><span>.</span></h2><span class="tag"><i data-i="circle-dot"></i> Synthetic examples</span></div>
+  <p class="sub">Try three versions of the same call. Select a highlighted phrase to see how it changes the next step for the rep.</p>
+  <div class="lab">
+    <div class="input">
+      <div class="row"><h3>Customer conversation</h3><button id="language" class="bare"><i data-i="languages"></i> العربية</button></div>
+      <div id="scenarios" class="seg" role="group" aria-label="Choose a transcript"><button data-scene="0">Progress</button><button data-scene="1">Praise only</button><button data-scene="2">Refund request</button></div>
+      <div class="user"><span class="avatar">AS</span><div>Ahmed S.<small>5 months as a learner · Business English</small></div></div>
+      <blockquote id="quote"></blockquote>
+      <div id="evidenceNote" role="status"></div>
+      <div class="memory"><i data-i="clock-3"></i><div><small>Previous call</small><span id="prior"></span></div></div>
     </div>
-    <p class="lead">I build analytics systems that run themselves. AI agents do the building, deterministic code does the running, and every number is verified before anyone sees it.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">See the work ↓</a>
-      <a class="btn" href="https://www.linkedin.com/in/mustafa-mahmoud-0bbb10228" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="assets/Mustafa_Mahmoud_CV.pdf" download>Download CV ↓</a>
-      <a class="filmlink" href="#film">▶ Watch the 50-second film</a>
+    <div class="result"><div class="row"><h3>Agent activity</h3><button class="bare" id="replay"><i data-i="rotate-ccw"></i>Replay</button></div>
+      <div id="steps"></div><div id="verdict" aria-live="polite"></div>
     </div>
-    <div class="kpis rv">
-      <div><b class="c">16</b><span>reporting views in one connected daily workflow</span></div>
-      <div><b class="a">8 · ~27 h</b><span>stakeholders and hours of active use, weekly average</span></div>
-      <div><b class="c">0.97%</b><span>forecast error in the September backtest</span></div>
-    </div>
+  </div>
+  <div id="plan"></div>
+  <a class="bare backTrace" href="#systems/referral">Trace this example through the engine <i data-i="arrow-up"></i></a>
+  <p class="fine">An interactive reconstruction using scripted examples. No customer data, live model calls or outbound messages.</p>
+</section>
+</details>
+<details id="methods"><summary class="indexRow"><small>Insights &amp; methodology</small><strong>TRUST · How I verify AI-assisted analytics</strong><i data-i="chevron-down"></i></summary>
+<section class="section">
+ <h2>Five checks before <em>release.</em></h2>
+ <p class="sub">I use TRUST to turn business definitions into checks a reporting workflow can repeat.</p>
+ <div class="five"><div><b>Trace</b>Check data sources, join keys and time zones.</div><div><b>Record</b>Document the owner and definition of each metric.</div><div><b>Underwrite</b>Reconcile totals against a reference report.</div><div><b>Ship</b>Test the release in both languages before publishing.</div><div><b>Track</b>Monitor freshness and alert owners when checks fail.</div></div>
+ <h3 class="deepTitle">Multi-agent lead qualification</h3>
+ <p class="sub">For a sales qualification run, I organized candidates into five priority groups. Agents worked in parallel on batches of 20 records. I checked the ranking against source evidence and produced separate lists for reps and a summary for stakeholders.</p>
+ <a class="bare" href="#systems/parallel">Explore the multi-agent workflow <i data-i="arrow-up"></i></a>
+ <h3 class="deepTitle">Technical deep dives</h3>
+  <div class="deep">
+    <a href="validator.html"><i data-i="shield-check"></i>Data validation<small>When to warn, alert or stop a report</small><i data-i="arrow-up-right"></i></a>
+    <a href="forecasting.html"><i data-i="chart-no-axes-combined"></i>Revenue forecasting<small>How six methods compare on unseen months</small><i data-i="arrow-up-right"></i></a>
+    <a href="whatsapp.html"><i data-i="messages-square"></i>WhatsApp analytics<small>From a manual check to daily visibility</small><i data-i="arrow-up-right"></i></a>
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow"><b>01</b> · Selected work</div>
-      <h2>Systems people run a business on.</h2>
-    </div>
-
-    <!-- Flagship -->
-    <article class="proj rv">
-      <div class="visual">
-        <div class="frame filmframe" data-film id="film"><div class="bar"><i></i><i></i><i></i><span class="rec"><b></b>FILM · 50 S</span><em>synthetic data</em></div><div class="filmwrap"><video src="assets/launch.mp4" poster="assets/launch-poster.jpg" muted loop playsinline preload="none"></video><button class="soundon" type="button">▶ Watch with sound · 50 s</button></div></div>
-      </div>
-      <div class="story">
-        <div class="eyebrow"><b>Flagship</b> · Operations Intelligence &amp; Planning Platform</div>
-        <h3>Understand performance. Diagnose gaps. Plan the next move.</h3>
-        <p>Reporting was spread across exports, screenshots and one-off analyses, so every deep-dive started from scratch. This connects revenue, acquisition, conversion, referrals, team performance and WhatsApp in one daily workflow, so operations and leadership can investigate gaps and plan without asking for a new report.</p>
-        <div class="built"><b>HOW IT WAS BUILT</b>I wrote the business rules and metric definitions. Claude Code and Codex built it in separate lanes, and every change went through tests and review.</div>
-        <div class="chips"><span>SQL</span><span>Python</span><span>openpyxl</span><span>JavaScript</span><span>ECharts</span><span>Scheduler</span><span>Git</span></div>
-        <div class="outcome two">
-          <div><b class="c">16</b><span>views, one workflow</span></div>
-                    <div><b>8 · ~27 h</b><span>stakeholders · active use, weekly avg.</span></div>
-        </div>
-        <div class="links"><a class="btn sm primary" href="platform.html">Case study →</a><a class="btn sm" href="demo/" target="_blank" rel="noopener">Live demo ↗</a></div>
-      </div>
-    </article>
-
-    <div class="pgrid rv">
-      <a class="pcard" href="validator.html">
-        <div class="pv"><div class="mterm"><div><i>$</i><em>inspect</em>code · history<u>OK</u></div><div><i>$</i><em>implement</em>defect register<u>OK</u></div><div><i>$</i><em>test</em>real-export replay<u>OK</u></div><div><i>$</i><em>refine</em>rules approved by me<u>OK</u></div><div class="rt">runtime: deterministic Python · no AI</div></div></div>
-        <div class="pb">
-          <div class="eyebrow"><b>Agentic AI · Validator</b></div>
-          <h4>AI builds it. Deterministic code runs it.</h4>
-          <p>A defect we had already reviewed kept halting the daily run and hid new problems behind it.</p>
-          <p class="hb"><b>HOW IT WAS BUILT</b>I set the boundaries and the finish line. An agent looped until a replay of real exports passed.</p>
-          <div class="ps"><div><b class="c">Known</b><span>issues warn, not stop</span></div><div><b>New</b><span>losses emailed</span></div></div>
-          <span class="go">Explore the case study →</span>
-        </div>
-      </a>
-      <a class="pcard" href="forecasting.html">
-        <div class="pv"><div class="chart mchart"><svg viewBox="0 0 520 260" role="img" aria-label="Six forecasting methods tested against actual revenue; the weighted three-month method tracks actuals most closely.">
-              <g stroke="#1c2638" stroke-width="1"><line x1="0" x2="520" y1="60" y2="60"/><line x1="0" x2="520" y1="130" y2="130"/><line x1="0" x2="520" y1="200" y2="200"/></g>
-              <path class="line act" d="M0 210 L47 196 L94 202 L141 180 L188 185 L235 160 L282 167 L329 150 L376 154 L423 132 L470 136 L520 120"/>
-              <path class="line model" d="M141 150 L188 205 L235 135 L282 190 L329 128 L376 178 L423 110 L470 162 L520 98"/>
-              <path class="line model" d="M141 205 L188 160 L235 190 L282 140 L329 175 L376 128 L423 158 L470 112 L520 150"/>
-              <path class="line model" d="M141 170 L188 215 L235 150 L282 200 L329 140 L376 185 L423 120 L470 165 L520 110"/>
-              <path class="line model" d="M141 215 L188 175 L235 205 L282 155 L329 190 L376 140 L423 172 L470 125 L520 160"/>
-              <path class="line model" d="M141 160 L188 192 L235 170 L282 182 L329 160 L376 166 L423 142 L470 150 L520 132"/>
-              <path class="line win" d="M141 182 L188 186 L235 163 L282 168 L329 152 L376 155 L423 134 L470 137 L520 121"/>
-            </svg><div class="mbadge">0.97%</div></div></div>
-        <div class="pb">
-          <div class="eyebrow"><b>Data science · Forecasting</b></div>
-          <h4>Six models compete. Evidence picks the winner.</h4>
-          <p>Naive, moving average, exponential smoothing, damped trend, driver-based and weighted 3-month, all backtested on unseen months.</p>
-          <p class="hb"><b>HOW IT WAS BUILT</b>I designed the structure, chose the methods and made backtesting the test. Agents wrote the code.</p>
-          <div class="ps"><div><b class="c">0.97%</b><span>Sept backtest error</span></div><div><b>6</b><span>models compared</span></div></div>
-          <span class="go">Explore the case study →</span>
-        </div>
-      </a>
-      <a class="pcard" href="whatsapp.html">
-        <div class="pv"><div class="mflow"><span class="no">No API</span><b>→</b><span>Headless Chrome</span><b>→</b><span>In-session SQL</span><b>→</b><span class="ok">✓ Every morning</span></div></div>
-        <div class="pb">
-          <div class="eyebrow"><b>Biggest unlock · WhatsApp data</b></div>
-          <h4>The data nobody could see, now every morning.</h4>
-          <p>No API, and the usual answer was "it can't be done."</p>
-          <p class="hb"><b>HOW IT WAS BUILT</b>The AI never suggested it. I proposed reverse-engineering the endpoints; agents rebuilt the call.</p>
-          <div class="ps"><div><b class="c">Daily</b><span>previously none</span></div><div><b>~8 s</b><span>per extraction</span></div></div>
-          <span class="go">Explore the case study →</span>
-        </div>
-      </a>
-    </div>
+ </details>
+ </div>
+<section id="problems" aria-labelledby="problemsTitle">
+ <div class="eyeline">Selected outcomes</div>
+ <h2 id="problemsTitle">Problems I’ve <em>solved.</em></h2>
+ <div class="stories">
+ <details class="story" name="problems" id="problem-1">
+  <summary><span class="storyNo">01</span><strong>Why a known issue kept blocking new reports</strong><span class="storyResult">3 new omissions caught in testing</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="storyBody"><p class="byline">51Talk · Reporting reliability</p>
+   <dl><div><dt>Problem</dt><dd>A known issue stopped the morning report each time the export changed.</dd></div>
+    <div><dt>Investigation</dt><dd>I traced how the validator stored approvals. A different date or file made a previously reviewed record look new.</dd></div>
+    <div><dt>My decision</dt><dd>I rebuilt the check around individual records. I tested the revised rules on historical exports with publishing and notifications disabled.</dd></div>
+    <div><dt>Outcome</dt><dd>The replay surfaced three newly missing records. Known issues now trigger a warning, new omissions raise an alert and integrity failures block publication.</dd></div></dl><a href="validator.html" class="bare">See the validation rules <i data-i="arrow-up-right"></i></a>
   </div>
-</section>
-
-<section id="how" class="band">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow"><b>02</b> · How I work</div>
-      <h2>TRUST: AI speed, without losing accuracy.</h2>
-      <p>The method I created and use on every build. Agents implement written rules. They never infer them.</p>
-    </div>
-    <div class="trust rv">
-      <div><div class="L">T</div><h4>Trace</h4><p>Profile the sources first: schemas, join keys, grain, timezones.</p></div>
-      <div><div class="L">R</div><h4>Record</h4><p>Metric definitions live in a versioned spec the agents follow.</p></div>
-      <div><div class="L">U</div><h4>Underwrite</h4><p>Control totals, impossible-value checks and reference diffs before release.</p></div>
-      <div><div class="L">S</div><h4>Ship</h4><p>Only after the checks pass: tests, real-browser checks, docs in sync.</p></div>
-      <div><div class="L">T</div><h4>Track</h4><p>Freshness checks and alerts in production. Every incident becomes a test.</p></div>
-    </div>
-    <p class="tagline rv">I design the system and configure the agent harness. <span>The agents turn my ideas into reliable systems that run every day.</span></p>
-    <div class="rules rv">
-      <div><b>Two agents, two lanes</b><span>One owns logic and tooling, the other presentation. They never edit the same branch.</span></div>
-      <div><b>Release gates</b><span>Production changes ship through reviewed pull requests, never direct pushes.</span></div>
-      <div><b>Stakeholder-ready</b><span>Requests from leadership across Egypt, China and the Gulf, turned into metrics people agree on.</span></div>
-    </div>
+ </details>
+ <details class="story" name="problems" id="problem-2">
+  <summary><span class="storyNo">02</span><strong>Why I challenged the referral numbers</strong><span class="storyResult">Full call reviews caught missed requests</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="storyBody"><p class="byline">51Talk · AI evaluation</p>
+   <dl><div><dt>Problem</dt><dd>An AI analysis suggested that very few reps asked for referrals. That finding would have made asking more often the obvious coaching priority.</dd></div>
+    <div><dt>Investigation</dt><dd>I checked the transcripts and asked how the agent recognized a request. It was looking for phrases that matched a pattern, so it missed requests worded differently.</dd></div>
+    <div><dt>My decision</dt><dd>I had the agent read each conversation in full to judge whether the rep had asked for an introduction.</dd></div>
+    <div><dt>Outcome</dt><dd>The revised analysis found requests the first pass missed. I reopened the investigation before recommending a change to the sales playbook.</dd></div></dl>
   </div>
-</section>
-<section id="experience" class="band">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow"><b>03</b> · Experience</div>
-      <h2>Four years making performance measurable.</h2>
-    </div>
-    <div class="xp rv">
-      <div>
-        <div class="job"><div class="d">Jul 2026 – now</div><div><h4>Sales Strategy, Analytics Systems &amp; AI Automation Specialist <span>· Online education</span></h4><p>Built the regional analytics platform, its forecasting engine and the unattended pipelines behind it, for stakeholders across Egypt, China and the Gulf.</p></div></div>
-        <div class="job"><div class="d">Aug 2025 – May 2026</div><div><h4>Quality &amp; Data Analyst <span>· Creo Global, remote Dubai</span></h4><p>Measurement framework behind a 66% → 80% reachability gain, plus a daily KPI and weekly close-out system.</p></div></div>
-        <div class="job"><div class="d">Oct 2023 – Jan 2026</div><div><h4>Quality Evaluator <span>· Concentrix</span></h4><p>Turned recurring performance problems into analyses and decision tools, with automated Excel systems.</p></div></div>
-      </div>
-      <div class="skills">
-        <div><h5>Analytics</h5><div class="chips"><span>Forecasting &amp; backtesting</span><span>Funnel &amp; cohort analysis</span><span>Attribution</span><span>KPI design</span></div></div>
-        <div><h5>Data &amp; engineering</h5><div class="chips"><span>SQL</span><span>Python</span><span>openpyxl</span><span>JavaScript</span><span>Playwright</span><span>Cloudflare</span><span>Git</span></div></div>
-        <div><h5>AI &amp; automation</h5><div class="chips"><span>Claude Code</span><span>Codex</span><span>Agentic loops</span><span>Multi-agent runs</span><span>n8n</span></div></div>
-        <div><h5>Presentation</h5><div class="chips"><span>ECharts</span><span>Remotion</span><span>Excel · DAX</span><span>Executive storytelling</span></div></div>
-      </div>
-    </div>
+ </details>
+ <details class="story" name="problems" id="problem-3">
+  <summary><span class="storyNo">03</span><strong>Diagnosing a failing AI workflow</strong><span class="storyResult">Daily operation restored</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="storyBody"><p class="byline">51Talk · Agent reliability</p>
+   <dl><div><dt>Problem</dt><dd>A daily sales workflow kept failing, leaving the team without a dependable output.</dd></div>
+    <div><dt>Investigation</dt><dd>I traced the instructions step by step and worked with the developer to check how the agent received sales data.</dd></div>
+    <div><dt>My decision</dt><dd>I rewrote the instructions as short, ordered steps. Together we changed how the system loaded sales data.</dd></div>
+    <div><dt>Outcome</dt><dd>The workflow resumed daily operation. Runs took 20–40 minutes during the period I monitored.</dd></div></dl>
   </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap rv">
-    <div class="eyebrow"><b>04</b> · Contact</div>
-    <h2 style="margin-top:14px">Let's build what's next.</h2>
-    <a class="mail" href="mailto:mustafasalah5321@gmail.com">mustafasalah5321@gmail.com</a>
-    <div class="cta" style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap">
-      <a class="btn primary" href="mailto:mustafasalah5321@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/mustafa-mahmoud-0bbb10228" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="assets/Mustafa_Mahmoud_CV.pdf" download>Download CV ↓</a>
-    </div>
+ </details>
+ <details class="story" name="problems" id="problem-4">
+  <summary><span class="storyNo">04</span><strong>Who needs coaching first?</strong><span class="storyResult">Top performers’ share up 5 points</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="storyBody"><p class="byline">Concentrix · Performance analysis</p>
+   <dl><div><dt>Problem</dt><dd>Team leads needed a consistent way to decide where to focus coaching across two channels.</dd></div>
+    <div><dt>Investigation</dt><dd>I reviewed four weeks of performance at a time to see which groups needed attention.</dd></div>
+    <div><dt>My decision</dt><dd>I built a rolling segmentation model that team leads used to target coaching.</dd></div>
+    <div><dt>Outcome</dt><dd>Over three weeks, the share of top performers rose from 24% to 29% in one channel and from 19% to 24% in the other.</dd></div></dl>
   </div>
+ </details>
+ <details class="story" name="problems" id="problem-5">
+  <summary><span class="storyNo">05</span><strong>Reaching business owners on WhatsApp</strong><span class="storyResult">66% → 80% reachability</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="storyBody"><p class="byline">Creo Global · Campaign analytics</p>
+   <dl><div><dt>Problem</dt><dd>Business owners were missing messages about Dubai South business licenses. A single delivery rate gave the team little guidance on what to fix.</dd></div>
+    <div><dt>Investigation</dt><dd>I grouped failures by cause and measured how much each contributed to the total. Recurring platform defects stood out.</dd></div>
+    <div><dt>My decision</dt><dd>I built a daily report and a weekly review that prioritized the most common delivery failures.</dd></div>
+    <div><dt>Outcome</dt><dd>Reachability rose from 66% to 80% over three weeks. The team also had a way to investigate future drops.</dd></div></dl>
+  </div>
+ </details>
+ </div>
 </section>
+ <section id="about">
+ <div class="aboutArt"><img src="assets/about.png" width="1254" height="1254" loading="lazy" alt="Mustafa in profile over Cairo’s skyline"></div>
+ <div class="aboutCopy"><div class="eyeline">About me</div>
+ <h2>I think in<br><em>systems.</em></h2>
+ <p>I design the analytics platforms and AI workflows that commercial teams use to decide where to focus, whom to contact and when a customer needs a person.</p>
+ <p>My work spans operational intelligence, agentic AI and product design across Dubai, Jordan, Egypt and China.</p>
+ <button class="textlink" id="career">Explore my expertise <i data-i="arrow-up-right"></i></button></div>
+ </section>
 </main>
+<template id="journey">
+ <div class="expertise">
+  <article><h3>Operational intelligence</h3><p>I work with stakeholders to define how the business measures performance. I translate those rules into automated reporting and check that the totals hold from one rep to an entire region.</p></article>
+  <article><h3>Agentic AI</h3><p>I design the context, memory and tools agents need. I choose which decisions can run automatically and which need a person’s approval, such as changing how leads are allocated.</p></article>
+  <article><h3>AI product design</h3><p>I study conversations to learn what customers value. I own pre-sales experience design for a WhatsApp agent in development, working with engineers on tool requirements and handoffs.</p></article>
+ </div>
+ <a href="#systems" class="btn primary" data-jump>Explore the system maps ↗</a>
+</template>
+<footer id="contact"><div class="contact">
+ <div class="row"><div class="eyeline">Contact</div><small>Cairo, Egypt &nbsp; / &nbsp; <time id="localTime"></time></small></div>
+ <h2>What’s <em>next?</em></h2>
+ <div class="row"><div class="emailBox"><a class="email" href="mailto:mustafasalah5321@gmail.com">mustafasalah5321@gmail.com <i data-i="arrow-up-right"></i></a><button class="icon" id="copyMail" aria-label="Copy email address" title="Copy email address"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button><small id="mailStatus" role="status"></small></div>
+<div class="ctas"><a href="https://github.com/mustafasalah7" class="btn" rel="noopener" target="_blank">GitHub <i data-i="arrow-up-right"></i></a><a class="btn" data-resume download href="assets/cv/Mustafa_Mahmoud_Revenue_Operations.pdf"><i data-i="download"></i> Download CV</a></div></div>
 
-<footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>Synthetic data · operational integrations disconnected.</span></div></footer>
-
-<script>
-(function(){
-  var words=['AI automations','agentic AI systems','revenue operations analytics','forecasting engines','data pipelines that run themselves','dashboards leaders trust'];
-  var el=document.getElementById('tw');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){el.textContent=words[1];}
-  else{
-    var w=0,i=0,del=false;
-    (function tick(){
-      var cur=words[w];
-      i+=del?-1:1;
-      el.textContent=cur.slice(0,i);
-      var wait=del?32:62;
-      if(!del&&i===cur.length){del=true;wait=1500}
-      else if(del&&i===0){del=false;w=(w+1)%words.length;wait=280}
-      setTimeout(tick,wait);
-    })();
-  }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});
-  document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
-})();
-</script>
-<script src="assets/film.js"></script>
-</body>
-</html>
+ <div class="last row"><small>© 2026 Mustafa Mahmoud</small><a class="bare" href="#top">Back to top <i data-i="arrow-up"></i></a></div>
+</div></footer>
+<dialog id="detail" aria-labelledby="dlgtitle"><div class="dlg"><form method="dialog"><button class="icon" aria-label="Close"><i data-i="x"></i></button></form><div id="content"></div></div></dialog>
+<noscript>Enable JavaScript to try the simulations, or <a href="platform.html">read the platform case study</a>.</noscript>
+</body></html>

@@ -1,4 +1,13 @@
 (function(){
+  const area=new URLSearchParams(location.search).get('focus')
+  if(['revops','product','automation'].includes(area)){
+    for(const link of document.querySelectorAll('a[href*=".html"],a[href^="demo/"]')){
+      const url=new URL(link.href)
+      if(url.origin!==location.origin)continue
+      url.searchParams.set('focus',area)
+      link.href=url.href
+    }
+  }
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
   // screenshot tour (platform page)
@@ -17,3 +26,8 @@
     });
   }
 })();
+document.querySelector('[data-watch]')?.addEventListener('click',()=>{
+ const player=document.querySelector('#film video')
+ player.currentTime=0
+ player.play().catch(()=>{})
+})

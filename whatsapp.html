@@ -1,84 +1,51 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>WhatsApp Data Unlock | Mustafa Mahmoud</title>
-<meta name="description" content="No API, so I proposed reverse-engineering the BI platform's own endpoints. The agents rebuilt the call, and WhatsApp data now arrives every morning.">
+<title>WhatsApp analytics · Mustafa Mahmoud</title>
+<meta name="description" content="How I gave teams daily visibility into WhatsApp performance and validated the results before publication.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WhatsApp Data Unlock | Mustafa Mahmoud">
-<meta property="og:description" content="No API, so I proposed reverse-engineering the BI platform's own endpoints. The agents rebuilt the call, and WhatsApp data now arrives every morning.">
+<meta property="og:title" content="WhatsApp analytics · Mustafa Mahmoud">
+<meta property="og:description" content="How I gave teams daily visibility into WhatsApp performance and validated the results before publication.">
 <meta property="og:url" content="https://mustafasalah7.github.io/Portfolio-website/whatsapp.html">
 <meta property="og:image" content="https://mustafasalah7.github.io/Portfolio-website/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/edition.css">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b1018" stroke="#26324a" stroke-width="1.5"/><polyline points="8,36 8,14 16,26 24,14 24,34 40,12" fill="none" stroke="#2de2e6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="12" r="3.6" fill="#ffb020"/></svg>MUSTAFA MAHMOUD</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="junction" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true"><path d="M1 53V7H14L31 24 48 7H58L26 39 15 28V53Z"/><path d="M28 41 59 10V53H45V35L28 52Z"/><circle fill="#ff510f" cx="55" cy="6" r="5"/></svg>Mustafa Mahmoud</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
 
 <main>
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow"><b>Case study 04</b> · Biggest unlock</div>
-    <h1>The data nobody could see. Now it arrives every morning.</h1>
-    <p class="lead">There was no API, and the usual answer was "it can't be done." I found another way in, and turned it into a daily pipeline nobody has to touch.</p>
-    <div class="kpis">
-      <div><b class="c">Daily</b><span>WhatsApp data, previously none</span></div>
-      <div><b>~8 s</b><span>per extraction</span></div>
-      <div><b>0</b><span>manual logins</span></div>
-    </div>
+    <div class="eyebrow"><b>Case study 04</b> · WhatsApp analytics</div>
+    <h1>A daily view of customer <em>outreach<span>.</span></em></h1>
+    <p class="lead">WhatsApp was a core channel, but daily delivery and registration figures were difficult to compare. I brought them into the same reporting cycle as the rest of the funnel.</p>
   </div>
 </div>
-
 <section class="first"><div class="wrap sh rv">
-  <div class="eyebrow">The problem</div>
-  <div class="prose">
-    <h2>A blocker everyone had accepted.</h2>
-    <p>WhatsApp is a core channel, but its message and registration data only lived inside the BI platform's own screens. There was <b>no API access</b>, so nobody could see WhatsApp performance day to day, and nobody knew how to get it.</p>
-    <p>Most people would stop there. I didn't.</p>
-  </div>
-</div></section>
-
-<section><div class="wrap sh rv">
-  <div class="eyebrow">How it was built</div>
-  <div>
-    <h2>The idea the AI didn't have.</h2>
-    <p class="tabcap" style="margin:0 0 22px">Agents are fast, but they work inside the options they can see. This one needed a different question.</p>
-    <div class="cards">
-      <div class="card"><div class="k">My part</div><p>Proposed reverse-engineering the BI platform's own query endpoints. None of the AI tools had suggested it.</p></div>
-      <div class="card"><div class="k">The agents' part</div><p>Once pointed there, audited how the interface loads its data on the backend, rebuilt the endpoint call and turned it into a validated daily step.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap sh rv">
-  <div class="eyebrow">The move</div>
-  <div>
-    <h2>Use the door the interface already uses.</h2>
-    <p class="tabcap" style="margin:0 0 22px">The platform's screens load their data through internal calls. Those calls were traced and rebuilt as an automated step.</p>
-    <div class="steps" style="grid-template-columns:repeat(4,1fr)">
-      <div><div class="n">01</div><h4>Restore session</h4><p>Headless Chrome reopens a saved, authorised login. Nobody signs in.</p></div>
-      <div><div class="n">02</div><h4>Fresh token</h4><p>It takes a new security token for this run.</p></div>
-      <div><div class="n">03</div><h4>In-session call</h4><p>A bounded SQL query is sent to the platform's query endpoint from inside that browser session.</p></div>
-      <div><div class="n">04</div><h4>Validate</h4><p>The result is accepted only if every check agrees.</p></div>
-    </div>
-  </div>
-</div></section>
-
+<div class="eyebrow">My contribution</div><div>
+<h2>Count the message once.</h2>
+<p class="tabcap">A message can appear in several status records. Counting rows would distort activity. I defined the reporting window and the message identifier to use, then required reconciliation with source totals.</p>
+<div class="steps" style="--count:4">
+  <div><div class="n">01</div><h4>Collect</h4><p>Read the authorised BI data for the selected reporting window.</p></div>
+  <div><div class="n">02</div><h4>Group</h4><p>Group status records by message and template.</p></div>
+  <div><div class="n">03</div><h4>Verify</h4><p>Check dates, duplicates, counts and independent totals.</p></div>
+  <div><div class="n">04</div><h4>Report</h4><p>Publish the verified figures in the daily dashboard.</p></div>
+</div></div></div></section>
 <section><div class="wrap sh rv">
   <div class="eyebrow">Acceptance rules</div>
   <div>
-    <h2>Fast, but never trusted blindly.</h2>
+    <h2>What has to pass?</h2>
     <ul class="checks">
-      <li>Date-bounded windows: inclusive start, exclusive end, in the source's timezone</li>
+      <li>Use the source time zone and exclude the first instant of the next reporting period.</li>
       <li>Accepted only if schema, date coverage, row count and control totals all agree</li>
       <li>Aggregates come back as one capped payload, with independent totals to check against</li>
       <li>Conflicting duplicates are rejected, never resolved by silently taking the maximum</li>
@@ -90,10 +57,7 @@
 <section><div class="wrap sh rv">
   <div class="eyebrow">Why it matters</div>
   <div class="prose">
-    <h2>From "not doable" to every morning.</h2>
-    <p>This was the difference between hitting the same wall again and actually getting daily WhatsApp data. It now flows into the platform's WhatsApp views with the rest of the morning run, in about <b>8 seconds</b> per extraction.</p>
-  </div>
-</div></section>
+    <h2>What changed for the team?</h2><p>Managers can now follow WhatsApp delivery and registration daily alongside funnel performance. A drop in registrations gives them a reason to inspect delivery before changing the message or coaching a rep.</p></div></div></section>
 
 <section><div class="wrap sh rv">
   <div class="eyebrow">Under the hood</div>
@@ -126,7 +90,7 @@
 
 <section><div class="wrap next">
   <a class="btn" href="forecasting.html">← Forecasting</a>
-  <a class="go" href="index.html#how"><span>NEXT →</span>How I work: TRUST</a>
+  <a class="go" href="index.html#approach"><span>NEXT →</span>How I work: TRUST</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>No company data is shown on this page.</span></div></footer>

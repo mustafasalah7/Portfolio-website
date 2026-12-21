@@ -1,35 +1,33 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Forecasting Engine | Mustafa Mahmoud</title>
-<meta name="description" content="Six forecasting models compete on months they have never seen. Evidence picks the winner: 0.97% off actual revenue in the September backtest.">
+<title>Revenue forecasting · Mustafa Mahmoud</title>
+<meta name="description" content="A rolling backtest of six revenue forecasting methods including a last-month baseline.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Forecasting Engine | Mustafa Mahmoud">
-<meta property="og:description" content="Six forecasting models compete on months they have never seen. Evidence picks the winner: 0.97% off actual revenue in the September backtest.">
+<meta property="og:title" content="Revenue forecasting · Mustafa Mahmoud">
+<meta property="og:description" content="A rolling backtest of six revenue forecasting methods including a last-month baseline.">
 <meta property="og:url" content="https://mustafasalah7.github.io/Portfolio-website/forecasting.html">
 <meta property="og:image" content="https://mustafasalah7.github.io/Portfolio-website/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/edition.css">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b1018" stroke="#26324a" stroke-width="1.5"/><polyline points="8,36 8,14 16,26 24,14 24,34 40,12" fill="none" stroke="#2de2e6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="12" r="3.6" fill="#ffb020"/></svg>MUSTAFA MAHMOUD</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="junction" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true"><path d="M1 53V7H14L31 24 48 7H58L26 39 15 28V53Z"/><path d="M28 41 59 10V53H45V35L28 52Z"/><circle fill="#ff510f" cx="55" cy="6" r="5"/></svg>Mustafa Mahmoud</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
 
 <main>
 <div class="wrap">
   <div class="hero">
     <div class="eyebrow"><b>Case study 03</b> · Forecasting engine</div>
-    <h1>Six models compete. Evidence picks the winner.</h1>
-    <p class="lead">Instead of choosing a forecasting method by habit, I built an engine that makes six of them prove themselves on months they've never seen, then lets the results decide.</p>
+    <h1>Which forecast deserves our <em>trust<span>?</span></em></h1>
+    <p class="lead">I compared five revenue forecasting approaches with a simple baseline. I evaluated all six on the same unseen months and used the error history to describe uncertainty.</p>
     <div class="kpis">
       <div><b class="c">0.97%</b><span>error in the September backtest</span></div>
       <div><b>6</b><span>methods competing</span></div>
@@ -41,21 +39,14 @@
 <section class="first"><div class="wrap sh rv">
   <div class="eyebrow">The problem</div>
   <div class="prose">
-    <h2>A forecast nobody had tested.</h2>
-    <p>Most revenue forecasts are one method, chosen once and never checked. When it misses, nobody knows whether the method was wrong or the month was unusual.</p>
-    <p>I wanted the opposite: a forecast that has to <b>earn its place</b> against simpler alternatives, every time the data changes.</p>
-  </div>
-</div></section>
+    <h2>Was a more complex model worth using?</h2><p>Last month’s revenue was a credible starting point. Before using another method for planning, I wanted to see it beat that starting point under the same conditions.</p></div></div></section>
 
 <section><div class="wrap sh rv">
-  <div class="eyebrow">How it was built</div>
-  <div>
-    <h2>My method. Agents' code.</h2>
-    <div class="cards">
-      <div class="card"><div class="k">My part</div><p>The engine's structure, the six competing methods, and the rule that every method is backtested on past months it has never seen before it can be trusted.</p></div>
-      <div class="card"><div class="k">The agents' part</div><p>Wrote the code: the six methods, the error scoring (WAPE, MAE, bias), the ranking and the rolling backtests.</p></div>
-    </div>
-  </div>
+  <div class="eyebrow">My contribution</div>
+    <div><h2>How I chose the method.</h2><div class="cards">
+    <div class="card"><div class="k">Decision</div><p>I fixed the evaluation months, chose the six methods and defined how I would break a tie. A model should earn its complexity.</p></div>
+    <div class="card"><div class="k">Implementation</div><p>I directed the Python implementation with AI coding tools. The evaluation measures weighted absolute percentage error (WAPE), mean absolute error (MAE) and bias.</p></div>
+    </div></div>
 </div></section>
 
 <section><div class="wrap sh rv">
@@ -94,10 +85,10 @@
 <section><div class="wrap sh rv">
   <div class="eyebrow">Key decisions</div>
   <div>
-    <h2>Built to be believed.</h2>
+    <h2>Where the forecast can go wrong.</h2>
     <div class="cards">
       <div class="card"><div class="k">Baselines</div><h4>Simple methods stay in the race</h4><p>A complex model only wins if it beats the naive baseline on the same months. Otherwise the simpler one is used.</p></div>
-      <div class="card"><div class="k">Bias</div><h4>Direction, not just size</h4><p>The engine tracks whether a method keeps over- or under-forecasting, not only how far off it is.</p></div>
+      <div class="card"><div class="k">Bias</div><h4>Direction of error</h4><p>The engine tracks whether a method keeps over- or under-forecasting, not only how far off it is.</p></div>
       <div class="card"><div class="k">Ranges</div><h4>Honest uncertainty</h4><p>Every forecast ships with a range built from the method's own historical errors.</p></div>
       <div class="card"><div class="k">In-month</div><h4>A second, lead-aware model</h4><p>Inside the month, a separate model uses lead volume, conversion timing, weekday patterns and revenue already booked.</p></div>
     </div>
@@ -138,7 +129,7 @@
 
 <section><div class="wrap next">
   <a class="btn" href="validator.html">← Validator</a>
-  <a class="go" href="whatsapp.html"><span>NEXT CASE STUDY →</span>The data nobody could see.</a>
+  <a class="go" href="whatsapp.html"><span>NEXT CASE STUDY →</span>Daily WhatsApp analytics.</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>Illustrations use synthetic data.</span></div></footer>

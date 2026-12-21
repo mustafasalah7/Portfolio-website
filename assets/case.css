@@ -143,3 +143,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sh>*{min-width:0}
 @media (max-width:620px){.nav .btn.sm{display:none}.nav{gap:14px}}
 .brand{display:inline-flex;align-items:center}.brand svg.logo{width:32px;height:32px;margin-right:12px;flex:none;transition:transform .25s}.brand:hover svg.logo{transform:rotate(-6deg) scale(1.06)}
+
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Mono;src:url(geist-mono.woff2);font-weight:100 900;font-display:swap}
+:root{--sans:Geist,sans-serif;--mono:Mono,monospace;--dim:#98aabd;--ink2:#b9c6d3}
+html{scroll-padding-top:84px}
+.nav{height:76px}.brand{font:620 19px/1.1 var(--sans);letter-spacing:-.045em}.brand svg.logo{width:36px}
+.btn{border-radius:10px;font-weight:560}.btn.sm{border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.hero h1,.sh h2,.next a.go{font-weight:560;letter-spacing:-.055em;text-wrap:balance}
+.navlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .lead,.sh .lead{max-width:740px;color:var(--ink2)}
+.filmframe video{max-height:65vh;width:100%;object-fit:contain}
+.rv{opacity:1;transform:none}
+.steps{grid-template-columns:repeat(var(--count,5),minmax(0,1fr))}
+.sh .steps>div{min-width:0;padding:18px 13px;overflow-wrap:anywhere}
+.next a.go{max-width:480px}
+@media(max-width:950px){.steps{grid-template-columns:1fr 1fr!important}.hero h1{font-size:clamp(38px,7.4vw,63px)}}
+@media(max-width:600px){.brand{font-size:16px}.nav{height:62px}.nav .back{font-size:12px}.steps{grid-template-columns:1fr!important}.brand svg.logo{width:28px;margin-right:7px}.wrap{padding-inline:5%}.kpis{margin-top:23px}.hero{padding-top:36px}.t{table-layout:fixed;overflow-wrap:anywhere}.sh h2{font-size:27px}footer .wrap{flex-wrap:wrap}.navlinks .btn{font-size:13px}.stack{overflow-wrap:anywhere}}
+
+@font-face{font-family:Sora;src:url(sora.woff2);font-weight:100 800;font-display:swap}
+@font-face{font-family:DM;src:url(dm-sans.woff2);font-weight:100 1000;font-display:swap}
+:root{--sans:DM,Arial,sans-serif;--mono:IBM,monospace}h1,h2,h3,.brand{font-family:Sora,Arial,sans-serif;font-weight:560;letter-spacing:-.04em}
+@font-face{font-family:Fraunces;src:url(fraunces.woff2);font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:IBM;src:url(ibm-plex-mono.woff2);font-weight:500;font-display:swap}
+
+@media(prefers-reduced-motion:no-preference){
+ .brand{view-transition-name:brand}
+ body:has(#compare) .hero{view-transition-name:platform-lead}
+ ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.21,.8,.2,1)}
+ .rv.in{animation:caseIn .56s ease-out backwards}
+ @keyframes caseIn{from{opacity:.5;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+.hero h1{line-height:1.08;letter-spacing:-.046em}
+.hero h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:460;letter-spacing:-.03em;color:var(--cyan)}
+.hero h1 em span{color:var(--amber)}
+.btn{border-radius:32px}
+.kpis{border-radius:0;border-inline:0;background:none}
+.kpis b{font-family:Fraunces,Georgia,serif;font-weight:445;font-style:italic;letter-spacing:-.018em}
+.eyebrow{font-weight:500;line-height:1.5}
+.wrap.sh>*{min-width:0}
+.sh h2{letter-spacing:-.035em;line-height:1.18}
+.brand svg{flex:none}
+@media(max-width:480px){.wrap .navlinks .btn{font-size:13px;padding:10px 15px}.nav .brand{font-size:14px}.nav .back{white-space:nowrap}.hero h1{font-size:clamp(32px,9vw,39px)}}

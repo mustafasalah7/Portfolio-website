@@ -1,38 +1,36 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Agentic Validator | Mustafa Mahmoud</title>
-<meta name="description" content="An agentic loop rebuilt a production data validator inside boundaries I set. The daily run is plain, deterministic code.">
+<title>Data validation · Mustafa Mahmoud</title>
+<meta name="description" content="How I redesigned a daily reporting check to separate known issues from new data loss.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Agentic Validator | Mustafa Mahmoud">
-<meta property="og:description" content="An agentic loop rebuilt a production data validator inside boundaries I set. The daily run is plain, deterministic code.">
+<meta property="og:title" content="Data validation · Mustafa Mahmoud">
+<meta property="og:description" content="How I redesigned a daily reporting check to separate known issues from new data loss.">
 <meta property="og:url" content="https://mustafasalah7.github.io/Portfolio-website/validator.html">
 <meta property="og:image" content="https://mustafasalah7.github.io/Portfolio-website/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/edition.css">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b1018" stroke="#26324a" stroke-width="1.5"/><polyline points="8,36 8,14 16,26 24,14 24,34 40,12" fill="none" stroke="#2de2e6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="12" r="3.6" fill="#ffb020"/></svg>MUSTAFA MAHMOUD</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="junction" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true"><path d="M1 53V7H14L31 24 48 7H58L26 39 15 28V53Z"/><path d="M28 41 59 10V53H45V35L28 52Z"/><circle fill="#ff510f" cx="55" cy="6" r="5"/></svg>Mustafa Mahmoud</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
 
 <main>
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow"><b>Case study 02</b> · Agentic AI</div>
-    <h1>AI builds it. Deterministic code runs it.</h1>
-    <p class="lead">I used an agentic loop to rebuild a production data validator, with boundaries I set. The daily run that came out of it has no AI in it at all, and that's the point.</p>
+    <div class="eyebrow"><b>Case study 02</b> · Data validation</div>
+    <h1>Which defects should <em>stop a report<span>?</span></em></h1>
+    <p class="lead">A known defect kept halting the reporting pipeline. I used AI-assisted development to rebuild the validator and replay historical exports. Python now applies the same rules on every run.</p>
     <div class="kpis">
       <div><b class="c">Known</b><span>issues warn instead of stopping the run</span></div>
-      <div><b>New</b><span>losses emailed to data engineering automatically</span></div>
+      <div><b>New</b><span>missing records flagged to data engineering automatically</span></div>
       <div><b>Human</b><span>decides what stops a run</span></div>
     </div>
   </div>
@@ -85,7 +83,7 @@
         <tr><td>Invalid keys or malformed files</td><td>Blocks the run</td></tr>
       </tbody>
     </table>
-    <p class="note"><b>Why no AI at runtime:</b> a daily check has to make the same decision every time. The agent's job was to build and test the rules. Plain code applies them, and the register remembers what was decided.</p>
+    <p class="note">I keep the acceptance rules in code so an identical input gets the same decision on every run. The defect register records the exceptions I have reviewed.</p>
   </div>
 </div></section>
 
@@ -109,7 +107,7 @@
 
 <section><div class="wrap next">
   <a class="btn" href="platform.html">← Platform</a>
-  <a class="go" href="forecasting.html"><span>NEXT CASE STUDY →</span>Six models compete. Evidence picks the winner.</a>
+  <a class="go" href="forecasting.html"><span>NEXT CASE STUDY →</span>Which forecast deserves our trust?</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>No company data is shown on this page.</span></div></footer>

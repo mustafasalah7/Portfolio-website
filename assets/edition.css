@@ -1,0 +1,55 @@
+/* Shared editorial typography for the long-form case studies. */
+:root{--bg:#faf6ee;--surface:#fffdfa;--ink:#100e10;--ink2:#342f35;--dim:#59535d;--line:#cbc4bc;--line2:#8a8584;--cyan:#5620be;--amber:#bf3807;--red:#ae241f;--surface2:#efe8ff}
+body{font:500 17px/1.55 DM,Arial,sans-serif;letter-spacing:-.018em}
+.grid-bg{display:none}
+.wrap{max-width:1270px}
+header{background:#faf6ee;border-color:black}
+.nav{height:72px}
+.nav .brand{display:flex;align-items:center;font:930 23px DM,Arial,sans-serif;letter-spacing:-.055em;gap:9px;color:var(--ink)}
+.brand .junction{width:1.25em;height:1.19em}
+.back{letter-spacing:-.02em}
+.btn,.tabs button{border-radius:0;border-color:var(--ink);font-weight:750}
+.btn.primary,.tabs button[aria-selected=true],.btn:hover{background:var(--ink);border-color:var(--ink);color:white}
+.btn.primary:hover,.tabs button:hover{color:white;border-color:#5214c3;background:#5214c3}
+.hero{padding:clamp(40px,6.4vw,86px) 0 56px}
+.hero h1,.sh h2,.labHeading h2{font-family:DM,Arial,sans-serif;font-weight:905;letter-spacing:-.064em;line-height:1}
+.hero h1{max-width:1000px;font-size:clamp(43px,7.3vw,105px)}
+.hero h1 em{font:inherit;color:#5a1bc6;letter-spacing:inherit}
+.hero h1 em span{color:#fe4d0a}
+.hero .lead{font-size:clamp(18px,1.6vw,24px);line-height:1.4;letter-spacing:-.026em}
+h2,h3{font-weight:780;letter-spacing:-.045em}
+.sh h2{font-size:clamp(32px,3.8vw,56px)}
+.kpis b{font:850 clamp(32px,4.4vw,68px)/1.12 DM;letter-spacing:-.055em}
+.eyebrow{color:#5d22b6}
+.sh .lead+.lead{margin-top:1em}
+section{padding:clamp(42px,5.5vw,80px) 0}
+.card,.frame,.note,.reportWindow,.stack div,details.code,.steps{border-radius:0}
+.card h4{font-size:21px;line-height:1.14;letter-spacing:-.04em;font-weight:760}
+.card p,.steps p,.stack p{font-size:15px;color:var(--ink2)}
+.frame,.frame.filmframe{box-shadow:none}
+#compare,section:has(#film),section:has(#tour){background:#0b090d;color:white;--cyan:#e0ff20;--ink:#fefcf7;--ink2:#f1ece4;--dim:#cec4d4;--line:#4a4650;--line2:#635b6b;--surface:#141116}
+#compare .eyebrow,section:has(#film) .eyebrow,section:has(#tour) .eyebrow{color:#cfafff}
+#compare .reportWindow{border-color:#585261}
+#compare button,.tabs button{border-radius:0;color:#ebe9ef;border:1px solid #615e63}
+#compare button[aria-pressed=true],.tabs button[aria-selected=true]{color:black;background:var(--cyan);border-color:var(--cyan)}
+#compare #reportHint,#compare #reportMessage p{color:#dedbe2}
+#compare .labHeading h2 span{color:var(--cyan)}
+#film{scroll-margin-top:50px}
+#film video{background:#050507}
+details.code pre{background:#171319;--cyan:#e3ff35;--amber:#ff9578}
+details.code .cm{color:#b3a5c8}
+.next a.go{font-family:DM,sans-serif;letter-spacing:-.035em}
+:focus-visible{outline:3px solid #ff5624;outline-offset:3px}
+@media(max-width:620px){
+ .nav{gap:10px;height:62px}
+ .nav .brand{font-size:17px}
+ .nav .btn{display:none}
+ .nav .back{font-size:13px}
+ .hero h1{font-size:clamp(39px,10.1vw,65px)}
+ .navlinks{gap:8px}
+ .navlinks .btn{font-size:14px;padding:12px}
+ .kpis div{padding-inline:0}
+ #compare #reportModes button{padding:9px 8px;font-size:13px}
+ .cards{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;scroll-behavior:auto;transition:none!important}}

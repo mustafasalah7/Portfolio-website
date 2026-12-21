@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-<head>
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regional Performance Dashboard · Demo (synthetic data)</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%2317365b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%2211%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%228%22%20width%3D%224%22%20height%3D%2215%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.45%22%2F%3E%3Cpolyline%20points%3D%224.5%2C17%2010%2C12.5%2015%2C13.5%2023.5%2C5.5%22%20fill%3D%22none%22%20stroke%3D%22%234ade80%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223.5%22%20cy%3D%225.5%22%20r%3D%222.3%22%20fill%3D%22%234ade80%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="../assets/logo.svg">
 <style>
 :root{
   --bg:#ffffff;--surface:#fafafa;--border:#e4e4e7;--text:#18181b;--muted:#71717a;--accent:#2563eb;--accent-soft:#e8efff;
@@ -184,7 +184,26 @@ td.st.g .gl{color:var(--gg)}td.st.y .gl{color:var(--gy)}td.st.r .gl{color:var(--
   .tw{max-height:none}
 }
 </style>
-</head>
+<style>
+.top a.icon-btn{color:inherit}
+.introGuide{font-size:14px;padding:16px;line-height:1.55;border:1px solid #32969d66;border-left:3px solid #25bdbd;border-radius:10px;margin:12px 0 18px}
+.introGuide a{color:inherit}.introGuide p{margin:6px 0 0}.introGuide summary{cursor:pointer}
+.introGuide button{font:inherit;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;border:0;margin-top:6px;padding:0}
+.introGuide[hidden]{display:none}
+@media(max-width:990px){
+  .top{height:auto;min-height:56px;gap:8px;padding:10px 14px}
+  .crumb,.dl span{display:none}
+}
+@media(max-width:725px){
+  .top{display:grid;grid-template-columns:1fr auto auto;position:static}
+  .top .brand{font-size:13px;gap:7px;line-height:1.22}
+  .top .icon-btn{margin:0!important;font-size:13px;padding:0 8px}
+  .dates{grid-row:2;grid-column:1/-1;margin:2px 0 0;gap:8px}
+  .dates .dl:first-child{flex:1}.dates .sel2{width:100%}
+  .introGuide{font-size:13px;margin-top:0}
+}
+@media(max-width:355px){.brand .logo{display:none}}
+</style></head>
 <body>
 <header class="top">
   <div class="brand"><span class="logo" id="logo" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28">
@@ -198,6 +217,10 @@ td.st.g .gl{color:var(--gg)}td.st.y .gl{color:var(--gy)}td.st.r .gl{color:var(--
 </header>
 
 <main class="wrap">
+<details class="introGuide" id="guided" hidden open><summary><strong>Guided example · Why does Team 01 lead in one channel and trail in another?</strong></summary>
+<p>On 14 October, compare Leads → Paid. Team 01 records 5.0% vs 3.8% in NonFunnel and 1.5% vs 2.4% in Funnel. Each channel uses its own counting rules. Compare each team rate with the benchmark in the same column.</p>
+<p>Try Show-up % next. Team 01 trails the Funnel average by 3 percentage points. Investigate attendance, then compare Show-up → Paid and lead mix before assigning a cause.</p>
+<button type="button" id="resetExample">Reset to 14 October</button> · <a href="../platform.html#tour">See the full platform tour</a></details>
   <h1 id="title"></h1>
   <div class="sub" id="sub"></div>
   <div class="notice" id="notice" hidden></div>
@@ -596,7 +619,42 @@ function setupChrome(){
   const lg=$('#logo'); lg.addEventListener('mouseenter',()=>{ const s=lg.querySelector('svg'), c=s.cloneNode(true); s.replaceWith(c); });
 }
 setupChrome(); applyTheme(); applyDense(); renderColPop(); render();
+if(new URLSearchParams(location.search).get("walkthrough")==="1"){
+ const guide=document.querySelector('#guided'); guide.hidden=false;
+ function loadExample(reset){
+   Object.assign(state,{team:'all',q:'',group:true,collapsed:{},metric:'l2p'});
+   $('#team').value='all';$('#q').value='';$('#group').checked=true;$('#metric').value='l2p';
+   if(reset){
+     $('#month').value='2026-10';
+     $('#month').onchange();
+     $('#day').value='2026-10-14';
+     setDate($('#day').value);
+   }
+   document.querySelector('[data-tab="chan"]').click();
+ }
+ $('#resetExample').onclick=()=>loadExample(true);
+ loadExample(false);
+}
 
 </script>
-</body>
+<script>
+{
+ const fromPortfolio=window.parent!==window
+ const back=document.querySelector('.top a')
+ const tour=document.querySelector('#guided a')
+ const mode=new URLSearchParams(location.search).get('focus')
+ back.href='../index.html#showcase'
+ for(const link of [back,tour]){
+  const url=new URL(link.href)
+  if(['product','revops','automation'].includes(mode))url.searchParams.set('focus',mode)
+  link.href=url.href
+ }
+ if(fromPortfolio){
+  tour.target='_top'
+  const closeDemo=()=>window.parent.postMessage('close-demo',location.origin)
+  back.onclick=e=>{e.preventDefault();closeDemo()}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDemo()})
+ }
+}
+</script></body>
 </html>
