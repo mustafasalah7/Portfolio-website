@@ -87,7 +87,7 @@ function wire(button,portraitPlay,reduced){
 }
 
 // Use the actual nav mark for the handoff. The gradient, center and camera
-// scale below follow Cut 03's 1920x1080 title, including the final fade.
+// scale below follow Cut 04's 1920x1080 title, including the final fade.
 function closingMark(screen,logo){
  const mark=logo.cloneNode(true)
  mark.setAttribute('class','handoff')
@@ -134,7 +134,7 @@ export function setupCinema({ic,reduced}){
  const active=()=>dialog.open&&!restoring
  const name=(el,value)=>{el.title=value;el.setAttribute('aria-label',value)}
  const quality=()=>matchMedia('(max-width: 800px)').matches||navigator.connection?.saveData?'720p':'1080p'
- const file=q=>new URL('electus-cut03-'+q+'.mp4',import.meta.url).href
+ const file=q=>new URL('electus-cut04-'+q+'.mp4',import.meta.url).href
  function buffering(on){
   clearTimeout(bufferTimer)
   dialog.classList.remove('waiting')
@@ -322,3 +322,4 @@ export function setupCinema({ic,reduced}){
  window.addEventListener('resize',()=>{if(active())sync()})
  window.addEventListener('pagehide',closeCinema)
 }
+

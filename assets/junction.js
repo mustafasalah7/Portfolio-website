@@ -1,8 +1,9 @@
-import {animate,NumberFlow} from './ui.js'
-import {projects,modes,examples} from './work.js'
-import {setupSystems} from './systems.js'
-import './art.js?v=cut03'
-import {setupCinema} from './cinema.js'
+import {inside} from './agents.js'
+import {animate,NumberFlow} from './ui.js?v=signals04'
+import {projects,modes,examples} from './work.js?v=signals04'
+import {setupSystems} from './systems.js?v=signals04'
+import './art.js?v=signals04'
+import {setupCinema} from './cinema.js?v=signals04'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const ic=n=>`<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${n}"/></svg>`
 function icons(el=document){el.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=ic(i.dataset.i))}
@@ -17,7 +18,7 @@ function expand(on){
 }
 menu.onclick=()=>expand(menu.getAttribute('aria-expanded')==='false')
 document.addEventListener('click',e=>{
- if(menu.getAttribute('aria-expanded')==='true'&&!e.composedPath().includes(menu))expand(false)
+ if(menu.getAttribute('aria-expanded')==='true'&&!e.composedPath().includes(menu)&&!e.target.closest('#trackMenu summary'))expand(false)
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){expand(false);menu.focus()}})
 
@@ -36,28 +37,19 @@ $('#career').onclick=()=>{
  content.querySelector('[data-jump]').onclick=()=>dialog.close()
 }
 $$('[data-film]').forEach(b=>b.onclick=()=>{
- modal('Operational Intelligence Platform','50 seconds · Synthetic data','<video controls playsinline preload="auto" poster="assets/launch-poster.jpg" aria-label="Platform film" src="assets/launch.mp4"></video><a class="textlink" href="'+$('.featureCopy a[href^="platform.html"]').getAttribute('href')+'">Read case study '+ic('arrow-up-right')+'</a>','film')
+ modal('Operational Intelligence Platform','The Signal · 60 seconds · Synthetic data','<video controls playsinline preload="auto" poster="assets/signal-poster.jpg" aria-label="The Signal, a tour of Revenue Analytics"><source media="(max-width: 800px)" src="assets/signal-720p.mp4" type="video/mp4"><source src="assets/signal-1080p.mp4" type="video/mp4"></video><a class="textlink" href="'+$('.featureCopy a[href^="platform.html"]').getAttribute('href')+'">Read case study '+ic('arrow-up-right')+'</a>','film')
  content.querySelector('video').play().catch(()=>{})
 })
-$('[data-demo]').onclick=e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
- e.preventDefault()
- modal('Regional performance dashboard','Guided example · Synthetic data','<iframe title="Interactive regional performance dashboard" src="'+e.currentTarget.getAttribute('href')+'"></iframe>','demo')
-}
-addEventListener('message',e=>{
- if(e.origin===location.origin&&e.source&&e.source===content.querySelector('iframe')?.contentWindow&&e.data==='close-demo')dialog.close()
-})
-
-const shots=[['overview','Command Center'],['weekly','Weekly Overview'],['funnel','Customer Journey'],['forecasting','Forecasting'],['gmvdrivers','Revenue Drivers']]
+const shots=[['overview','Sales overview'],['drivers','Revenue drivers'],['forecasting','Forecasting'],['funnel','Conversion funnel'],['retention','Customer success'],['marketing','Marketing'],['messaging','Messaging']]
 let shot=0
 function pick(n){
  shot=(n+shots.length)%shots.length
  const [slug,name]=shots[shot]
  for(const img of $$('#preview, #detail .fullShot')){
-   img.src='assets/platform-'+slug+'.png'
+   img.src='assets/view-'+slug+'.jpg'
    img.alt=name+' · Synthetic data'
  }
- for(const label of $$('#shotName, #detail .shotName'))label.textContent='0'+(shot+1)+' / 05    '+name
+ for(const label of $$('#shotName, #detail .shotName'))label.textContent='0'+(shot+1)+' / 07    '+name
 }
 function move(b){b.onclick=()=>pick(shot+(b.hasAttribute('data-prev')?-1:1))}
 $$('[data-prev],[data-next]').forEach(move)
@@ -79,31 +71,62 @@ $$('[data-panel]').forEach(b=>b.onclick=()=>{
 })
 
 // Keep focused links shareable and select the matching CV without burying the flagship.
-const heroLink=$('.intro .btn')
-const pitch=$('.promise').textContent
-function choose(key){
- const focus=['automation','product','revops'].includes(key)?key:'revops'
- const cv=modes[focus]
- $('.promise').textContent=focus==='automation'?'I build AI workflows that review sales calls, recommend lead allocation and publish daily reports.':focus==='product'?'I design how AI agents guide customers from a trial lesson to a study plan or a conversation with an adviser.':pitch
- $$('[data-resume]').forEach(link=>{
-   link.href='assets/cv/Mustafa_Mahmoud_'+cv.file+'.pdf'
-   link.title=(link.hasAttribute('download')?'Download ':'View ')+cv.name+' CV (PDF)'
-   link.setAttribute('aria-label',link.title)
- })
- const projectID=focus==='product'?'product':focus==='automation'?'coaching':null
- heroLink.innerHTML=(projectID==='product'?'Try AI prototype':projectID?'Try AI coaching':'Explore work')+' '+ic(projectID?'arrow-up-right':'arrow-down')
- heroLink.href=projectID?'#projects':'#work'
- heroLink.onclick=projectID?e=>{e.preventDefault();project(projectID)}:null
- for(const a of $$('a[href^="platform.html"],.deep a,.storyBody a[href*=".html"],a[data-demo]')){
-   const u=new URL(a.href)
-   if(key===null)u.searchParams.delete('focus');else u.searchParams.set('focus',focus)
-   a.href=(a.hasAttribute('data-demo')?'demo/':u.pathname.split('/').at(-1))+u.search+u.hash
- }
-
+let systems,activeFocus
+const picker=$('#chooseTrack'),basePitch=$('.promise').textContent
+const tracks={
+ revops:{pitch:'I build revenue platforms that help commercial teams forecast sales, investigate gaps and decide where to focus.',workflow:'platform',cta:'Explore revenue analytics',to:'#showcase'},
+ analytics:{pitch:'I build revenue pipelines that reconcile sales data, validate forecasts and keep daily refreshes independent of software releases.',workflow:'platform',cta:'Run a data pipeline',to:'#systems/platform'},
+ automation:{pitch:'I connect CRM tools, warehouse data and AI agents to review sales calls, recommend lead allocation and automate reporting.',workflow:'coaching',cta:'Try AI coaching',project:'coaching'},
+ product:{pitch:'I design how AI agents guide customers from a first message to a personalized plan or a conversation with an adviser.',workflow:'product',cta:'Try AI prototype',project:'product'}
 }
+function choose(key){
+ const specific=Object.hasOwn(tracks,key)
+ activeFocus=specific?key:'revops'
+ const track=tracks[activeFocus],cv=modes[activeFocus]
+ document.documentElement.dataset.track=activeFocus
+ picker.value=activeFocus
+ for(const a of $$('.cvTracks a')){
+  if(a.search==='?focus='+activeFocus)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ $('.promise').textContent=specific?track.pitch:basePitch
+ for(const a of $$('.intro a.btn')){
+  a.innerHTML=(specific?track.cta:a.hasAttribute('data-after-film')?'Explore my work':'Explore work')+' '+ic(track.project?'arrow-up-right':'arrow-down')
+  a.href=specific?track.to||'#projects':'#work'
+  a.onclick=track.project?e=>{e.preventDefault();project(track.project)}:null
+ }
+ for(const a of $$('[data-resume]')){
+  a.href='assets/cv/Mustafa_Mahmoud_'+cv.file+'.pdf'
+  a.title=(a.hasAttribute('download')?'Download ':'View ')+cv.name+' CV (PDF)'
+  a.setAttribute('aria-label',a.title)
+ }
+ for(const a of $$('a[href*=".html"],a[href^="demo/"]')){
+  const u=new URL(a.href)
+  if(u.origin!==location.origin)continue
+  if(specific)u.searchParams.set('focus',activeFocus)
+  else u.searchParams.delete('focus')
+  a.href=(u.pathname.includes('/demo/')?'demo/':'')+u.pathname.split('/').pop()+u.search+u.hash
+ }
+ systems?.setDefault(track.workflow)
+}
+const trackMenu=$('#trackMenu')
+document.addEventListener('click',e=>{if(!trackMenu.contains(e.target))trackMenu.open=false})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&trackMenu.open){trackMenu.open=false;if(!menu.offsetWidth)trackMenu.querySelector('summary').focus()}
+})
 const fromURL=()=>choose(new URLSearchParams(location.search).get('focus'))
-fromURL();addEventListener('popstate',fromURL)
-
+fromURL()
+picker.onchange=()=>{
+ const u=new URL(location.href)
+ u.searchParams.set('focus',picker.value)
+ u.hash='contact'
+ history.pushState(null,'',u)
+ choose(picker.value)
+}
+addEventListener('popstate',()=>{
+ const val=new URLSearchParams(location.search).get('focus')
+ if((val||'revops')!==activeFocus||!val&&$('.promise').textContent!==basePitch){fromURL();openSection()}
+})
 $$('[data-project]').forEach(b=>b.onclick=()=>project(b.dataset.project))
 function jumpTo(id){
  if(location.hash!==id)location.hash=id
@@ -130,6 +153,7 @@ function project(k,example){
  const view='<p class="projectLead">'+p.summary+'</p><div class="contribution"><h3>My contribution</h3><p>'+p.contribution+'</p></div>'
  const actions='<div class="projectLinks">'+go+'<a href="#systems/'+k+'">Explore the architecture '+ic('workflow')+'</a></div>'
  modal(p.title,p.type,view+actions+p.body)
+ inside(content,k)
  content.querySelector('a[href^="#systems/"]').onclick=e=>{e.preventDefault();dialog.close();jumpTo('#systems/'+k)}
  if(k==='referral')content.querySelector('.primaryLab').onclick=e=>{e.preventDefault();dialog.close();openLab(scene)}
  if(k==='product') chat(example)
@@ -211,7 +235,7 @@ function weights(example){
  }
  fields.forEach(f=>f.oninput=update);update()
 }
-let scene=0,arabic=false,systems
+let scene=0,arabic=false
 const phrases=[
  [['presented the whole project','شرحت المشروع كله','A completed action','Ahmed describes something he actually did. Check how the presentation went before asking for a referral.']],
  [['so helpful','ساعدتني جدًا','Praise for the rep','A compliment says the rep was helpful. It gives no evidence of progress in English.'],['want to present','نفسي أشرح','A future goal','The learner wants to present independently. Ask what would help him practise.']],
@@ -266,7 +290,7 @@ function syncReplay(){ $('#replay').hidden=reduced.matches }
 syncReplay();reduced.addEventListener('change',syncReplay)
 $('#replay').onclick=reveal
 setScene(0,false)
-systems=setupSystems({ic,project,openLab,onReferralExample:i=>setScene(i,false)})
+systems=setupSystems({defaultSystem:tracks[activeFocus].workflow,ic,project,openLab,onReferralExample:i=>setScene(i,false)})
 addEventListener('hashchange',openSection)
 openSection()
 for(const story of $$('.story')){

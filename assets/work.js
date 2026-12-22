@@ -27,7 +27,7 @@ export const projects = {
       <h3>What changes the advice?</h3><p>A generic question can leave a learner searching for a name. Connecting the question to a colleague who also presents in English gives them a specific situation to consider.</p>`
   },
   routing:{
-    title:'AI-Powered Lead Distribution Optimization',type:'Revenue operations · CRM integration',
+    title:'CRM Lead Distribution Agent',type:'Revenue operations · CRM integration',
     summary:'Twice a week, an agent reviews rep performance against team averages and recommends changes to lead allocation. A person decides whether to change the weights.',
     contribution:'I identified the CRM actions, built an MCP integration and created the agent that reviews distribution. The business already had rules for how many leads each rep could claim.',
     body:`<h3>Explore the three inputs</h3><p>Move each metric relative to a team average of 100. This example illustrates how the weights interact. Production cutoffs and individual performance data stay private.</p><div id="weights"></div>
@@ -42,6 +42,7 @@ export const projects = {
 }
 
 export const modes={
+  analytics:{name:'Analytics Engineering',file:'Analytics_Engineering'},
   revops:{name:'Revenue Operations',file:'Revenue_Operations'},
   automation:{name:'AI Automation',file:'AI_Automation'},
   product:{name:'Conversational AI',file:'Conversational_AI_Product_Operations'}

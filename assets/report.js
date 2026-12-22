@@ -2,40 +2,40 @@ const $=s=>document.querySelector(s)
 const root=$('.reportWindow'),board=$('#reportCanvas'),range=$('#splitView'),under=$('.blueprint'),lens=$('#lens')
 const all=s=>[...document.querySelectorAll(s)]
 const rows=[
- ['Daily performance','MTD','Target','Gap','Status','Source'],
- ['Booked revenue','$166,600','$190,100','−$23,500','87.7%','Orders'],
- ['Paid orders','216','','','','Orders'],
- ['Unit price','$771','','','','Formula'],
- ['Referral share','12.7%','18.0%','−5.3 pp','','Referrals'],
- ['Forecast','$200,100','$190,100','+$10,000','105.3%','Forecast'],
- ['Operating days','25','30','−5','','Calendar'],
+ ['Daily performance','Actual','Target','Gap','Status','Source'],
+ ['Sales GMV','10,816,564','12,500,000','−1,683,436','86.5%','Orders'],
+ ['Plan to date','10,139,233','','+677,331','106.7%','Plan'],
+ ['Remaining GMV','2,629,232','','','','Model'],
+ ['Referral share','18.8%','18.0%','+0.8 pp','','Referrals'],
+ ['Forecast','13,445,796','12,500,000','+945,796','107.6%','Model'],
+ ['Calendar days','25','30','−5','','Calendar'],
  ['','','','','',''],
- ['Orders by team','North','South','Total','',''],
- ['Paid orders','129','87','216','',''],
- ['Revenue','$98,900','$67,700','$166,600','',''],
+ ['Sales teams','Region','Vs plan','','',''],
+ ['North 06','North','+86.4K','','',''],
+ ['West 06','West','−40.3K','','',''],
  ['','','','','',''],
- ['Sales funnel','North','South','','','Total'],
- ['April cohort','','','','','MTD'],
- ['Leads',631,498,'','',1129],
- ['Bookings',501,387,'','',888],
- ['Attended',242,194,'','',436],
- ['Paid',78,66,'','',144],
- ['Leads to paid','12.4%','13.3%','','','12.8%']
+ ['April funnel','Learners','Stage rate','','',''],
+ ['April cohort','Day 25','','','',''],
+ ['Registered','69,267','100%','','',''],
+ ['Booked','51,858','74.9%','','',''],
+ ['Attended','30,657','59.1%','','',''],
+ ['Paid','8,086','26.4%','','',''],
+ ['Leads to paid','11.7%','','','','Formula']
 ]
 $('.worksheet').innerHTML=[['A','B','C','D','E','F'],...rows].map((row,i)=>
   `<div class="sheetRow ${[1,9,13].includes(i)?'groupRow':''}"><span>${i||''}</span>${row.map(v=>`<span>${v}</span>`).join('')}</div>`
 ).join('')
 const items=[
- {name:'Data checks',x:83,y:12,eq:'22 inputs',line:'Schema · Date · Totals',body:'Before publication, I check the structure and freshness of 22 inputs, look for duplicate records and reconcile totals. An integrity failure stops the release.'},
- {name:'Forecast',x:48,y:31,eq:'+$10,000',line:'$200.1k − $190.1k',body:'Compare the projected month-end result with the target. A forecast above target can still leave a gap in cash already collected.'},
- {name:'Unit price',x:86,y:53,eq:'$771',line:'$166,600 ÷ 216',body:'Divide revenue by all paid orders. This view counts 216 orders across the business. The funnel below uses a narrower group.'},
- {name:'Attendance',x:44,y:72,eq:'49.1%',line:'436 ÷ 888',body:'Of the 888 learners with bookings, 436 attended. A booking alone does not establish attendance.'},
- {name:'Conversion',x:84,y:80,eq:'12.8%',line:'144 ÷ 1,129',body:'For this funnel, divide 144 paid orders by 1,129 leads in the same cohort. Using all 216 paid orders here would mix populations.'}
+ {name:'Target',x:46,y:32,eq:'86.5%',line:'10.82M ÷ 12.50M',body:'Compare all sales GMV earned so far with the full monthly target. This differs from progress against the plan through April 25.'},
+ {name:'Forecast',x:68,y:32,eq:'$13.45M',line:'10.82M + 2.63M',body:'Add revenue already earned to the remaining projected value. The model estimates the remaining five days separately.'},
+ {name:'Vs plan',x:78,y:56,eq:'+$677,331',line:'Actual − plan to date',body:'Subtract the plan through April 25 from earned GMV. The business is ahead of its daily plan even though it has yet to hit its full-month target.'},
+ {name:'Referral share',x:90,y:32,eq:'18.8%',line:'+0.8 pp vs goal',body:'Compare the referral share with the 18% goal. This is a difference of 0.8 percentage points.'},
+ {name:'Conversion',x:34,y:80,eq:'11.7%',line:'8,086 ÷ 69,267',body:'Of the learners registered in April, 8,086 paid by day 25. Sales from customers who registered in earlier months are excluded from this conversion rate.'}
 ]
 const captions={
  before:['Manual workbook','A reconstruction of the old process. Update pivots, take screenshots and send them to the group. A new question often meant rebuilding the report.'],
- after:['Shared dashboard','I encoded the metric definitions once. The same daily workflow now validates the input data, builds 16 views and distributes a link automatically.'],
- split:['Workbook / Dashboard','Both views show the same figures. The dashboard keeps the forecast, team filters and conversion rates together so a manager can investigate a gap directly.']
+ after:['Shared dashboard','I encoded the metric definitions once. The same daily workflow now validates the input data, refreshes the views and distributes a link automatically.'],
+ split:['Workbook / Dashboard','Both views use the same synthetic figures. Compare month-to-date performance with the forecast, then investigate the teams behind the total.']
 }
 const modes=all('[data-mode]'),menu=$('#inspectors'),hint=$('#reportHint'),guide=hint.textContent
 const message=(name,body)=>{$('#reportMessage').innerHTML=`<b>${name}</b><p>${body}</p>`}

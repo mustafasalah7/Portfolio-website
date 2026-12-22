@@ -1,12 +1,15 @@
-import {workflows} from './workflows.js'
+import {pipelines,simulate} from './pipelines.js'
+import {workflows} from './workflows.js?v=signals04'
 
-export function setupSystems({ic, project, openLab, onReferralExample}) {
+export function setupSystems({defaultSystem,ic, project, openLab, onReferralExample}) {
  const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
  const board=$('#diagram'), svg=$('#links'), panel=$('#systems')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const compact=matchMedia('(max-width: 640px)')
  const buttons=all('[data-system]'), more=$('#otherSystems')
  const selected={referral:0}
+ const lane=()=>Object.hasOwn(pipelines,id)
+ const valid=key=>Object.hasOwn(pipelines,key)||Object.hasOwn(workflows,key)
  let id,model,step,steps,nodes,stage,timer=null,paused=false,visible=true
  const branch=()=>selected[id]||0
  const data=()=>model.branches[branch()]
@@ -87,6 +90,12 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
    const d='M'+x+','+y+' '+c
    edges.push('<g data-from="'+from+'" data-to="'+to+'" class="'+turn+'"><path class="rail" d="'+d+'"/><path pathLength="100" class="current" d="'+d+'"/></g>')
   }
+  if(lane()){
+   for(let i=0;i<5;i++)link('stage'+i,'stage'+(i+1))
+   svg.innerHTML=edges.join('')
+   markPaths()
+   return
+  }
   for(let i=0;i<3;i++)link('input'+i,'hub')
   model.branches.forEach((_,i)=>{link('hub','path'+i);link('path'+i,'output')})
   if(model.feedback){link('output','feedback','loop');link('feedback','hub','return')}
@@ -97,6 +106,12 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
   const vertical=compact.matches
   const positions=(i,total)=>total===2?[25,75][i]:[14,50,86][i]
   const slots={}
+  if(lane()){
+   const layout=vertical?[[23,11],[77,11],[77,44],[23,44],[23,78],[77,78]]:[[14,22],[50,22],[86,22],[86,68],[50,68],[14,68]]
+   all('#vertices button').forEach((b,i)=>{b.style.left=layout[i][0]+'%';b.style.top=layout[i][1]+'%'})
+   connect()
+   return
+  }
   const cy=model.feedback?42:48
   for(let i=0;i<3;i++)slots['input'+i]=vertical?[positions(i,3),9]:[10,[12,41,70][i]+(model.feedback?0:7)]
   slots.hub=vertical?[50,33]:[37,cy]
@@ -128,15 +143,47 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
   if(notify)showDetail()
   if(notify&&id==='referral')onReferralExample(index)
  }
- function display(key){
-  if(!Object.hasOwn(workflows,key))return
+ function pipelineExample(n,clicked=false){
   if(timer)stop()
-  id=key;model=workflows[key];panel.dataset.workflow=key
-  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.system===key))
-  more.value=buttons.some(b=>b.dataset.system===key)?'':key
+  selected[id]=n
+  const {steps:rows,stop:halt,highlight}=simulate(id,n)
+  steps=[];nodes={}
+  $('#vertices').innerHTML=rows.map(([label,icon,text],i)=>{
+   const key='stage'+i,skipped=halt!==-1&&i>halt
+   if(!skipped)steps.push(key)
+   const phase=halt===i?'Run stopped':i===5?'Complete':'Step 0'+(i+1)
+   nodes[key]={label,text,phase}
+   return '<button class="vertex runNode '+(halt===i?'halt':i===5?'resultNode':'')+'" data-node="'+key+'" '+(skipped?'disabled':'')+'><span class="port">'+ic(icon)+'</span><span class="label">0'+(i+1)+' · '+label+'</span></button>'
+  }).join('')
+  all('#vertices button').forEach((b,i)=>b.onclick=()=>{renderStep(i);showDetail()})
+  all('#examples button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+  renderStep(clicked?highlight:-1)
+  draw()
+  if(clicked)showDetail()
+ }
+ function display(key){
+  if(!valid(key))return
+  if(timer)stop()
+  id=key;model=lane()?pipelines[key]:workflows[key];panel.dataset.workflow=key
+  const menuKey=lane()?'platform':key
+  $('#lanes').hidden=!lane()
+  all('[data-lane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lane===key))
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.system===menuKey))
+  more.value=buttons.some(b=>b.dataset.system===menuKey)?'':key
   more.parentElement.classList.toggle('picked',!!more.value)
   $('#mapTitle').textContent=model.name
   $('#mapStatus').textContent=model.status+' · Simulation'
+  if(lane()){
+   $('#examples').innerHTML='<span>Scenario</span>'+model.cases.map((c,i)=>'<button data-example="'+i+'">'+c+'</button>').join('')
+   all('#examples button').forEach((b,i)=>b.onclick=()=>pipelineExample(i,true))
+   const open=$('#mapMore')
+   open.innerHTML=(id==='platform'?'Explore the case study':'Why separate pipelines?')+' '+ic('arrow-up-right')
+   open.href=$('#decisions a[href^="pipelines.html"]').href
+   if(id==='platform')open.href=$('.featureCopy a[href^="platform.html"]').href
+   open.onclick=null
+   pipelineExample(branch())
+   return
+  }
   $('#examples').innerHTML='<span>Example</span>'+model.branches.map(([name],i)=>'<button data-example="'+i+'">'+name+'</button>').join('')
   $('#examples').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>selectExample(i,'route'))
   const open=$('#mapMore')
@@ -144,7 +191,7 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
   open.href=model.url||'#projects'
   open.onclick=e=>{
    if(id==='referral'){e.preventDefault();openLab(branch());return}
-   if(id==='platform'){e.preventDefault();location.href=$('.featureCopy a[href^="platform.html"]').href;return}
+   
    if(id==='parallel'){$('#methods').open=true;return}
    e.preventDefault();project(id,branch())
   }
@@ -169,7 +216,7 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
   draw()
  }
  function switchSystem(key,scroll=false){
-  if(!Object.hasOwn(workflows,key))return
+  if(!valid(key))return
   if(!scroll)history.replaceState(history.state,'','#systems/'+key)
   if(key==='referral'&&scroll)selected.referral=Number(document.querySelector('[data-scene][aria-pressed="true"]')?.dataset.scene||0)
   display(key)
@@ -180,7 +227,8 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
  $('#prevStep').onclick=()=>{renderStep(Math.max(0,step-1));showDetail()}
  $('#nextStep').onclick=()=>{renderStep(Math.min(steps.length-1,step+1));showDetail()}
  button.onclick=run
- display('referral')
+ all('[data-lane]').forEach(b=>b.onclick=()=>switchSystem(b.dataset.lane))
+ display(defaultSystem)
  const view=new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting
   panel.classList.toggle('inView',visible)
@@ -191,7 +239,7 @@ export function setupSystems({ic, project, openLab, onReferralExample}) {
  compact.addEventListener('change',draw)
  reduced.addEventListener('change',()=>stop())
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop(true)})
- return {open:key=>switchSystem(key,true),syncReferral:i=>{
+ return {setDefault:display,open:key=>switchSystem(key,true),syncReferral:i=>{
    selected.referral=i
    if(id==='referral')selectExample(i,'route',false)
  }}

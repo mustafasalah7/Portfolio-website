@@ -1,22 +1,5 @@
 // Deterministic reconstructions for the portfolio. Inputs for teaching, never customer records.
 export const workflows = {
- platform: {
-  name:'Operational Intelligence Platform',status:'Daily reporting',button:'Explore the case study',url:'platform.html',
-  question:'Can we publish?',
-  intro:'I turned a manual reporting process into a shared platform with daily checks. The same metric has to add up for a rep, a team and a region.',
-  sources:[
-   ['Warehouse','database','I define the grain of each query. An order and a customer represent different things, especially when one customer places two orders.'],
-   ['BI exports','chart-column','I check that each export covers the reporting window and includes the fields its calculations need.'],
-   ['Attachments','file-text','The workflow collects emailed reports automatically. It checks their dates before combining them with current results.']
-  ],
-  hub:['Validation','shield-check','I specified checks for duplicate records, missing fields and control totals. Python applies the same rules to every daily run.'],
-  branches:[
-   ['Clean data','Build forecast','chart-no-axes-combined','The new snapshot passes its checks. The pipeline calculates funnel rates from counts and updates the month-end forecast.','Publish','A bilingual dashboard goes out to managers. They can trace the result from the regional target to a team or channel.'],
-   ['Known defect','Warn','triangle-alert','The affected record matches a previously reviewed exception. The validator keeps the warning visible without blocking delivery again.','Publish','The report proceeds with a warning. The exception applies only to the reviewed record.'],
-   ['Totals disagree','Block release','pause','An unresolved mismatch in commercial totals fails the integrity check. The pipeline stops before a new dashboard can be released.','Alert owner','The owner gets evidence of the failed check. Stakeholders do not receive a fresh report built on inconsistent totals.']
-  ],
-  feedback:['Monitoring','refresh-cw','I track freshness and failed checks. I use the underlying record to distinguish a repeat from a genuinely new issue.']
- },
  referral: {
   name:'AI-Personalized Referral Lead Engine',status:'Customer outreach',button:'Try the transcript simulator',url:'#playground',
   question:'What counts as progress?',
@@ -67,7 +50,7 @@ export const workflows = {
   ]
  },
  routing:{
-  name:'AI-Powered Lead Distribution Optimization',status:'Twice-weekly review',button:'Explore the weighted index',
+  name:'CRM Lead Distribution Agent',status:'Twice-weekly review',button:'Explore the weighted index',
   question:'Who gets the next lead?',
   intro:'I connected the agent to the CRM. It reviews lead distribution twice a week and recommends adjustments for a person to approve.',
   sources:[

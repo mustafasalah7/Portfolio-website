@@ -161,3 +161,4 @@ html:has(#cinema.returning) .wordmark .junction{visibility:hidden}
  #cinema .transport-film button{min-width:40px;font-size:19px}
 }
 @media(max-width:365px){#cinema .length-film{display:none}}
+

@@ -1,6 +1,6 @@
 (function(){
   const area=new URLSearchParams(location.search).get('focus')
-  if(['revops','product','automation'].includes(area)){
+  if(['revops','product','automation','analytics'].includes(area)){
     for(const link of document.querySelectorAll('a[href*=".html"],a[href^="demo/"]')){
       const url=new URL(link.href)
       if(url.origin!==location.origin)continue
@@ -20,7 +20,7 @@
       b.setAttribute('aria-selected',i===0?'true':'false');
       b.addEventListener('click',function(){
         tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});
-        b.setAttribute('aria-selected','true');img.src='assets/platform-'+s.id+'.png';img.alt=s.t+' screen, synthetic data';ttl.textContent=s.t.toUpperCase();cap.innerHTML='<b>'+s.t+'.</b> '+s.p;
+        b.setAttribute('aria-selected','true');img.src='assets/view-'+s.id+'.jpg';img.alt=s.t+' screen, synthetic data';ttl.textContent=s.t.toUpperCase();cap.innerHTML='<b>'+s.t+'.</b> '+s.p;
       });
       tabs.appendChild(b);
     });

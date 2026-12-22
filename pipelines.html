@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><style>@view-transition { navigation: auto; } @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Independent data and release pipelines · Mustafa Mahmoud</title>
+<meta name="description" content="Why I separate data refreshes from software releases and how I recover interrupted runs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Independent data and release pipelines · Mustafa Mahmoud">
+<meta property="og:description" content="Why I separate data refreshes from software releases and how I recover interrupted runs.">
+<meta property="og:url" content="https://mustafasalah7.github.io/Portfolio-website/pipelines.html">
+<meta property="og:image" content="https://mustafasalah7.github.io/Portfolio-website/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/case.css?v=signals04">
+<link rel="stylesheet" href="assets/report.css?v=signals04">
+
+<link rel="stylesheet" href="assets/edition.css?v=signals04">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header><div class="wrap nav"><a class="brand" href="index.html"><svg class="junction" viewBox="0 0 60 54" fill="currentColor" aria-hidden="true"><path d="M1 53V7H14L31 24 48 7H58L26 39 15 28V53Z"/><path d="M28 41 59 10V53H45V35L28 52Z"/><circle fill="#ff510f" cx="55" cy="6" r="5"/></svg>Mustafa Mahmoud</a><a class="back" href="index.html#work">← All work</a><a class="btn sm primary" href="index.html#contact">Get in touch</a></div></header>
+
+<main>
+<div class="wrap"><div class="hero">
+ <div class="eyebrow">Engineering decisions / Release architecture</div>
+ <h1>New numbers. <em>Same code<span>.</span></em></h1>
+ <p class="lead">Revenue changes every day. The interface changes when a feature is ready. I separated these workflows so a reporting update can run independently of a software release.</p>
+ <div class="navlinks"><a class="btn primary" href="index.html#systems/release">Simulate a release ↗</a><a class="btn" href="index.html#systems/recovery">Interrupt a run ↗</a></div>
+</div></div>
+<section><div class="wrap sh rv"><div class="eyebrow">The operating platform</div><div>
+ <h2>Two kinds of change.</h2>
+ <div class="cards"><div class="card"><div class="k">Daily reporting</div><h4>Has the data changed?</h4>
+ <p>I check source dates, standardize IDs and reconcile the totals. I cache parsed files separately from calculated results so a change to a sales target needn’t trigger another download.</p></div>
+ <div class="card"><div class="k">Software releases</div><h4>Has the logic changed?</h4>
+ <p>A parser change can invalidate a cached file. A metric change can invalidate an aggregate. I track the rule and input versions when deciding what can safely be reused.</p></div></div>
+ <p class="lead">A build hit a 25 MiB file limit. I separated the data from the interface, capped each data file at 8 MiB and checked four months of calculations against the earlier results.</p>
+</div></div></section>
+<section><div class="wrap sh rv"><div class="eyebrow">Failure recovery</div><div>
+ <h2>What if the upload stops halfway?</h2>
+ <p class="lead">I added checkpoints so a retry can resume from verified work. The workflow checks what is already published before it replaces anything or contacts managers.</p>
+ <div class="steps"><div><div class="n">01</div><h4>Identify</h4><p>Find the last verified output.</p></div>
+ <div><div class="n">02</div><h4>Check</h4><p>Reject a retry if a newer report is live.</p></div>
+ <div><div class="n">03</div><h4>Resume</h4><p>Repeat only the unfinished work.</p></div>
+ <div><div class="n">04</div><h4>Confirm</h4><p>Verify the published version.</p></div>
+ <div><div class="n">05</div><h4>Notify</h4><p>Skip completed deliveries.</p></div></div>
+ <div class="navlinks"><a class="btn" href="index.html#systems/recovery">Try a failed delivery ↗</a></div>
+</div></div></section>
+<section><div class="wrap sh rv"><div class="eyebrow">Portfolio implementation</div><div>
+ <h2>Same principle, synthetic data.</h2>
+ <p class="lead">In this edition a separate job generates fictional records for review. The GitHub Actions build checks the saved snapshot, packages the interface and verifies the figures. Only a successful main branch build can deploy to Cloudflare Pages.</p>
+ <details class="code" open><summary>One release check · Simplified Python</summary>
+<pre>def check_revenue(ledger, reps, daily):
+    total = sum(ledger)
+    if total != sum(reps) or total != sum(daily):
+        raise ValueError("Revenue mismatch")
+    return total
+
+check_revenue([10000], [4200, 5800], [6000, 4000])</pre></details>
+ <p class="cap">Illustrative numbers. The full portfolio checks also cover regional totals, data versions and the forecast cutoff. This demo has no connection to company systems.</p>
+</div></div></section>
+<section><div class="wrap next"><a class="btn" href="platform.html">Platform case study ↗</a><a class="go" href="validator.html"><span>NEXT CASE STUDY →</span>Which defects should stop a report?</a></div></section>
+</main><footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>Interactive scenarios use synthetic data.</span></div></footer>
+<script src="assets/case.js?v=signals04"></script>
+</body></html>

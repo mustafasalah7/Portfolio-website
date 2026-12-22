@@ -15,10 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/case.css">
-<link rel="stylesheet" href="assets/report.css">
-<script type="module" src="assets/report.js"></script>
-<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/case.css?v=signals04">
+<link rel="stylesheet" href="assets/report.css?v=signals04">
+<script type="module" src="assets/report.js?v=signals04"></script>
+<link rel="stylesheet" href="assets/edition.css?v=signals04">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -29,8 +29,8 @@
   <div class="hero">
     <div class="eyebrow">Operational Intelligence Platform</div>
     <h1>One home for all <em>business analytics<span>.</span></em></h1>
-    <p class="lead">I brought pre-sales, customer success and marketing data into a bilingual platform for Egypt and Jordan. Teams can see where revenue is falling short and trace it to a channel, a team or a specific rep.</p>
-    <div class="navlinks"><a href="#film" class="btn primary" data-watch>▶ &nbsp; Watch how it works &nbsp; 0:50</a><a class="btn" href="demo/?walkthrough=1">Try interactive demo ↗</a><a class="btn" href="#compare">Compare reports ↓</a></div>
+    <p class="lead">I designed a bilingual revenue platform for pre-sales, customer success and marketing in Egypt and Jordan. I built the daily data pipeline, defined how revenue is attributed and separated data refreshes from code releases.</p>
+    <div class="navlinks"><a href="#film" class="btn primary" data-watch>▶ &nbsp; Watch how it works &nbsp; 1:00</a><a class="btn" href="demo/">Explore the platform ↗</a><a class="btn" href="pipelines.html">Engineering decisions ↗</a></div>
   </div>
 </div>
 
@@ -45,10 +45,10 @@
   <div class="reportWindow" data-current="split">
     <div class="reportTop"><span>April · Month to date</span><span id="modeTag">Workbook / Dashboard</span></div>
     <div id="reportCanvas">
-      <img class="resultShot" src="assets/platform-overview.png" alt="Synthetic revenue dashboard showing the forecast, business performance and funnel conversion rates.">
+      <img class="resultShot" src="assets/view-overview.jpg" alt="Synthetic revenue dashboard showing the forecast, business performance and funnel conversion rates.">
       <div id="sheet" aria-hidden="true">
         <div class="workbook">▦ &nbsp; Commercial reporting &nbsp; / &nbsp; April.xlsx</div>
-        <div class="formula">F19 <i>ƒx</i> =IFERROR(F18/F15,0)</div>
+        <div class="formula">B19 <i>ƒx</i> =IFERROR(B18/B15,0)</div>
         <div class="worksheet"></div>
         <div class="sheets">Summary &nbsp;&nbsp; Daily orders &nbsp;&nbsp; Funnel &nbsp;&nbsp; Referrals &nbsp;&nbsp; Targets &nbsp;&nbsp; Teams &nbsp; ＋</div>
       </div>
@@ -65,15 +65,15 @@
 </div></section>
 <section class="first"><div class="wrap sh rv">
   <div class="eyebrow">Try it</div>
-  <div><h2>One team, two different results.</h2>
-  <p class="lead">In this synthetic example, Team 01 converts 5.0% of NonFunnel leads against a 3.8% average. In Funnel it converts just 1.5% against 2.4%.</p>
-  <p class="tabcap">These channels use different attribution rules. Compare each with its own benchmark, then check show-up and payment rates before choosing what to coach.</p>
-  <div class="navlinks"><a class="btn primary" href="demo/?walkthrough=1">Try the regional dashboard ↗</a><a class="btn" href="#tour">Full platform tour ↓</a></div>
-  <p class="cap">The interactive demo covers the regional sales dashboard. The tour below shows the broader planning platform.</p></div>
+  <div><h2>Ahead of plan. Still a gap.</h2>
+  <p class="lead">On April 25, sales in this synthetic example were $677,331 ahead of plan. One team, West 06, was $40,300 behind its scheduled target.</p>
+  <p class="tabcap">The team also had the lowest seven-day conversion rate. I’d compare its mix of incoming leads with other teams before deciding whether to change acquisition or coaching.</p>
+  <div class="navlinks"><a class="btn primary" href="demo/workspace.html?department=cc">Investigate the gap ↗</a><a class="btn" href="demo/#challenge">Challenge the forecast ↗</a><a class="btn" href="demo/?tour=budget#explore">Simulate a budget shift ↗</a></div>
+  <p class="cap">This edition uses synthetic data. Its six simulated months of forecast evaluation are separate from the September backtest at work.</p></div>
 </div></section>
 <section><div class="wrap sh rv">
-  <div class="eyebrow">Launch film · 0:50</div>
-  <div class="frame film filmframe" id="film"><video src="assets/launch.mp4" controls playsinline poster="assets/launch-poster.jpg" preload="none" aria-label="Platform launch film with synthetic data"></video></div>
+  <div class="eyebrow">The Signal · 1:00</div>
+  <div class="frame film filmframe" id="film"><video controls playsinline poster="assets/signal-poster.jpg" preload="none" aria-label="The Signal, a tour of Revenue Analytics with synthetic data"><source media="(max-width: 800px)" src="assets/signal-720p.mp4" type="video/mp4"><source src="assets/signal-1080p.mp4" type="video/mp4"></video></div>
 </div></section>
 <section><div class="wrap sh rv">
   <div class="eyebrow">The problem</div>
@@ -125,16 +125,10 @@
 <section><div class="wrap sh rv">
   <div class="eyebrow" id="tour">Inside the platform</div>
   <div>
-    <h2>Five views of the planning platform.</h2>
-    <div class="tabs" id="tabs" role="tablist" data-shots='[
-      {"id":"overview","t":"Command Center","p":"Are we on pace? A plain-language verdict against target and benchmark, a weekday-weighted month-end forecast with a range, and data health at a glance."},
-      {"id":"weekly","t":"Weekly Overview","p":"What happened this week, why, and the recommended action. Immature measures are held back until they can be judged fairly."},
-      {"id":"funnel","t":"Customer Journey","p":"Unique people through lead, booking, attendance and payment, with the loss at each step and cohort windows that exclude immature data."},
-      {"id":"forecasting","t":"Forecasting","p":"The month-ahead plan from the forecasting engine, with an 80% range and an honest record of how earlier forecasts performed."},
-      {"id":"gmvdrivers","t":"GMV Drivers","p":"Which team, channel and segment moved revenue, and by how much, so the conversation starts from the cause."}
-    ]'></div>
-    <div class="frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px" id="shottitle">COMMAND CENTER</span><em>synthetic data</em></div><img id="shot" src="assets/platform-overview.png" alt="Command Center screen, synthetic data"></div>
-    <p class="tabcap" id="shotcap"><b>Command Center.</b> Are we on pace? A plain-language verdict against target and benchmark, a weekday-weighted month-end forecast with a range, and data health at a glance.</p>
+    <h2>Seven views of the revenue platform.</h2>
+    <div class="tabs" id="tabs" role="tablist" data-shots='[{"id": "overview", "t": "Sales overview", "p": "Compare revenue against the plan and see how each team contributes to the gap."}, {"id": "drivers", "t": "Revenue drivers", "p": "Compare contribution by acquisition channel and sales team over the same number of days."}, {"id": "forecasting", "t": "Forecasting", "p": "Vary incoming lead volume, payment propensity and order value. The demo replays six synthetic months."}, {"id": "funnel", "t": "Conversion funnel", "p": "Follow the same registration cohort from booking to attendance and payment."}, {"id": "retention", "t": "Customer success", "p": "Track renewal revenue and see where contract value was lost."}, {"id": "marketing", "t": "Marketing", "p": "Compare acquisition volume, audience quality and cost by channel."}, {"id": "messaging", "t": "Messaging", "p": "Follow sent, delivered, read and clicked messages across the customer journey."}]'></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px" id="shottitle">SALES OVERVIEW</span><em>synthetic data</em></div><img id="shot" src="assets/view-overview.jpg" alt="Sales overview screen, synthetic data"></div>
+    <p class="tabcap" id="shotcap"><b>Sales overview.</b> Compare revenue against the plan and see how each team contributes to the gap.</p>
   </div>
 </div></section>
 
@@ -146,11 +140,11 @@
       <div><div class="n">01</div><h4>Collect</h4><p>Email attachments, BI exports and SQL extracts</p></div>
       <div><div class="n">02</div><h4>Validate</h4><p>Checks for missing fields, stale data, duplicates and mismatched totals</p></div>
       <div><div class="n">03</div><h4>Build</h4><p>One governed, reconciled, versioned snapshot</p></div>
-      <div><div class="n">04</div><h4>Publish</h4><p>The platform is regenerated and released</p></div>
+      <div><div class="n">04</div><h4>Publish</h4><p>Publish the verified data snapshot</p></div>
       <div><div class="n">05</div><h4>Notify</h4><p>Stakeholder groups get the link, with no duplicate sends</p></div>
     </div>
     <p class="note">If a source is late, the run skips publication and alerts the owner. When a step fails, the workflow preserves completed work and prevents duplicate sends.</p>
-    <div class="navlinks"><a class="btn" href="index.html#systems/platform">Simulate a reporting run ↗</a></div>
+    <div class="navlinks"><a class="btn" href="index.html#systems/platform">Simulate a reporting run ↗</a> <a class="btn" href="pipelines.html">How releases and retries work ↗</a></div>
   </div>
 </div></section>
 
@@ -166,7 +160,7 @@
       <div><b>HTML · CSS · JS</b><p>Layout, filters, interactive tables and live recalculation</p></div>
       <div><b>ECharts</b><p>Interactive charts, trends and heatmaps</p></div>
       <div><b>Scheduler</b><p>Runs the whole pipeline every morning, unattended</p></div>
-      <div><b>Git · GitHub</b><p>Every change versioned, every release tracked</p></div>
+      <div><b>GitHub Actions</b><p>Separate build, validation and deployment workflows</p></div>
     </div>
     <p class="flowline"><code>SQL · Excel exports → Python + openpyxl → JSON → HTML · CSS · JS · ECharts</code></p>
   </div>
@@ -180,7 +174,7 @@
       <div class="card"><div class="k">Rates</div><h4>Never average a percentage</h4><p>Every rate is recomputed from summed numerators and denominators at the level you're looking at, so totals and drill-downs always agree.</p></div>
       <div class="card"><div class="k">Reconciliation</div><h4>Totals add up at every level</h4><p>Company, region, team and rep reconcile to each other. Records that don't match stay visible, instead of silently disappearing.</p></div>
       <div class="card"><div class="k">Definitions</div><h4>One written rule per metric</h4><p>Cohorts, attribution and timezone conversion are written down before they're built, so the agents implement rules instead of guessing them.</p></div>
-      <div class="card"><div class="k">Releases</div><h4>Nothing ships unchecked</h4><p>Automated tests, real-browser checks and documentation sync, with production changes only through reviewed pull requests.</p></div>
+      <div class="card"><div class="k">Releases</div><h4>Nothing ships unchecked</h4><p>I keep data refreshes separate from software changes. Calculation checks and a review of the output precede publication.</p></div>
     </div>
   </div>
 </div></section>
@@ -189,7 +183,7 @@
   <div class="eyebrow">Impact</div>
   <div><h2>What changed for the teams</h2>
   <p class="lead">Managers can compare regions and sales channels without waiting for another spreadsheet. Automated daily reporting replaced an estimated <b>18–24 manual reports per cycle.</b></p>
-  <p class="lead">In a September backtest, the selected model forecast revenue to within <b>0.97%</b> of the actual result. <a href="forecasting.html">Explore the forecast →</a></p></div>
+  <p class="lead">In the September backtest at work, the selected model forecast revenue to within <b>0.97%</b> of the actual result. <a href="forecasting.html">Explore the forecast →</a></p></div>
   </div></section>
 
 <section><div class="wrap sh rv">
@@ -213,12 +207,12 @@
 </div></section>
 
 <section><div class="wrap next">
-  <a class="btn" href="demo/?walkthrough=1">Try the regional dashboard ↗</a>
+  <a class="btn" href="demo/">Explore the platform ↗</a>
   <a class="go" href="validator.html"><span>NEXT CASE STUDY →</span>Which defects should stop a report?</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Mustafa Mahmoud</span><span>Synthetic data · operational integrations disconnected.</span></div></footer>
-<script src="assets/case.js"></script>
+<script src="assets/case.js?v=signals04"></script>
 
 </body>
 </html>
